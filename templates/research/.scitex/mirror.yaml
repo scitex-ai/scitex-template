@@ -1,0 +1,48 @@
+# Public mirror of this project (read by `scitex-dev mirror`).
+#
+# GitHub visibility is per repository, not per branch. Keep this repository
+# private and publish a separate public repository, exported one way:
+#
+#   scitex-dev mirror check-tracked          # tracked paths the config denies
+#   scitex-dev mirror export --out /tmp/tree                     # build + scan
+#   scitex-dev mirror export --out /tmp/tree \
+#       --public-clone ../<name>-public --tag paper-v0.1 --push   # commit
+#
+# Each export is one new public commit citing the private SHA and tags. It is
+# refused if the scans find anything. Paths denied here should also be in
+# .gitignore, so they never become tracked in the first place.
+
+# public_repo: <owner>/<name>-public
+ref: origin/develop
+tags: ["paper-v*", "abstract-*"]
+
+exclude:
+  # Raw and held-out data, and anything licensed for private use only.
+  - '^data/raw/'
+  - '^data/heldout/'
+  # Third-party papers and other copyrighted material.
+  - '^externals/'
+  # Agent and session logs, per-operator values.
+  - '^logs/'
+  - '(^|/)\.env(\..*)?$'
+  - '(^|/)\.envrc\.local$'
+# exclude_from:
+#   - config/heldout_paths.txt   # one path regex per line
+
+# overlay:
+#   README.md: docs/public_README.md   # say it is a mirror; where development happens
+
+# redact:                              # names code must keep, replaced in the export
+#   - {pattern: 'db-host-01', replace: 'db-host'}
+
+license:
+  code: AGPL-3.0
+  text: CC-BY-4.0
+
+scan:
+  secrets: auto                        # gitleaks, else detect-secrets; neither => refuse
+  # gitleaks_config: config/gitleaks.toml
+  internal_patterns: []                # e.g. '\bmy-lab-node-\d+\b'
+  allow: []
+  email_allow_domains: []              # e.g. your institution's domain
+  # leak_check: make check-leaks
