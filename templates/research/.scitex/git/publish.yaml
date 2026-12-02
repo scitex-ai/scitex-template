@@ -1,11 +1,11 @@
-# Public mirror of this project (read by `scitex-dev mirror`).
+# Public mirror of this project (read by `scitex-git mirror`; pip install scitex-git).
 #
 # GitHub visibility is per repository, not per branch. Keep this repository
 # private and publish a separate public repository, exported one way:
 #
-#   scitex-dev mirror check-tracked          # tracked paths the config denies
-#   scitex-dev mirror export --out /tmp/tree                     # build + scan
-#   scitex-dev mirror export --out /tmp/tree \
+#   scitex-git mirror check-tracked          # tracked paths the config denies
+#   scitex-git mirror export --out /tmp/tree                     # build + scan
+#   scitex-git mirror export --out /tmp/tree \
 #       --public-clone ../<name>-public --tag paper-v0.1 --push   # commit
 #
 # Each export is one new public commit citing the private SHA and tags. It is
