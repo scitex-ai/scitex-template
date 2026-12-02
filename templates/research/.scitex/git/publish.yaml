@@ -3,7 +3,7 @@
 # GitHub visibility is per repository, not per branch. Keep this repository
 # private and publish a separate public repository, exported one way:
 #
-#   scitex-git mirror check-tracked          # tracked paths the config denies
+#   scitex-git mirror validate          # tracked paths the config denies
 #   scitex-git mirror export --out /tmp/tree                     # build + scan
 #   scitex-git mirror export --out /tmp/tree \
 #       --public-clone ../<name>-public --tag paper-v0.1 --push   # commit
