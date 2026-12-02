@@ -40,6 +40,19 @@ The example project runs the SciTeX ecosystem end to end. Each step is one
 3. Write `\vclaim{<ID>}` where the number goes in `manuscript/`.
 4. `make claims paper verify`.
 
+## Adding a figure
+
+1. Save it in a session script with
+   `sio.save(fig, "./data/figures/<name>.png", symlink_from_cwd=True)`,
+   where `<name>` is the figure's label stem.
+2. Write its caption in
+   `manuscript/01_manuscript/contents/figures/caption_and_media/<name>.tex`
+   with `\label{fig:<name>}`, and link `<name>.png` there to
+   `data/figures/<name>.png`.
+3. `make claims` registers a figure claim `<name>`. Its exported
+   `figure_id` is `<name>`, and `make live-paper-build` ships the figure as
+   `figz/<name>.png`. A figure file not named after its label is refused.
+
 ## Store
 
 clew records runs in the SciTeX PostgreSQL store: `SCITEX_STORE_DSN` if set,

@@ -33,11 +33,13 @@ scitex-notebook>=0.1.4
 nbconvert>=7
 ipykernel>=6
 # Claims, verification, minimal graphs
-scitex-clew>=0.35.0
+# 0.39.0: figure claims export figure_id/figure_path (figz/<figure_id>.<ext>)
+scitex-clew>=0.39.0
 # Manuscript and live paper
 # 2.44.0: claims stored in scitex-clew with locators (\vclaim, value-vs-source)
 # 2.46.0: installs its engine around a manuscript shipped in .scitex/writer
 scitex-writer>=2.46.0
-scitex-live-paper>=0.5.0
+# 0.5.4: evidence states from evidence-report.json; figures from figz/
+scitex-live-paper>=0.5.4
 # Quality gate (`make lint`)
 scitex-dev>=0.64.1

@@ -34,3 +34,75 @@ def test_resolve_pointer_walks_nested_dicts_and_lists(claims):
     value = claims.resolve_pointer(doc, "/table/1/0")
     # Assert
     assert value == 3
+
+
+CAPTION = r"""%% Caption of Figure 1; \label{fig:commented_out} is not a label
+\caption{\textbf{A figure.}}
+\label{fig:01_overview}
+"""
+
+
+def raised(call):
+    """The exception *call* raises, else None."""
+    try:
+        call()
+    except Exception as exc:  # noqa: BLE001 - the test inspects it
+        return exc
+    return None
+
+
+def write_caption(directory, name):
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / f"{name}.tex").write_text(CAPTION, encoding="utf-8")
+    return directory
+
+
+def test_figure_labels_reads_each_label_with_its_line_and_skips_comments(
+    claims, tmp_path
+):
+    # Arrange
+    captions = write_caption(tmp_path / "captions", "01_overview")
+    # Act
+    found = claims.figure_labels(captions)
+    # Assert
+    assert found == [("01_overview", captions / "01_overview.tex", 3)]
+
+
+def test_figure_media_without_a_file_fails_loudly(claims, tmp_path):
+    # Arrange
+    captions = write_caption(tmp_path / "captions", "01_overview")
+    # Act
+    error = raised(lambda: claims.figure_media(captions, "01_overview"))
+    # Assert
+    assert isinstance(error, FileNotFoundError) and "01_overview.<ext>" in str(error)
+
+
+def test_figure_source_follows_the_media_link_one_step(claims, tmp_path):
+    # Arrange
+    run_dir = tmp_path / "scripts" / "plot_out"
+    run_dir.mkdir(parents=True)
+    (run_dir / "01_overview.png").write_bytes(b"png")
+    figures = tmp_path / "data" / "figures"
+    figures.mkdir(parents=True)
+    (figures / "01_overview.png").symlink_to(run_dir / "01_overview.png")
+    captions = write_caption(tmp_path / "captions", "01_overview")
+    (captions / "01_overview.png").symlink_to("../data/figures/01_overview.png")
+    # Act
+    source = claims.figure_source(captions / "01_overview.png", tmp_path)
+    # Assert
+    assert source == "data/figures/01_overview.png"
+
+
+def test_figure_source_refuses_a_file_not_named_after_its_label(claims, tmp_path):
+    # Arrange
+    figures = tmp_path / "data" / "figures"
+    figures.mkdir(parents=True)
+    (figures / "fig1.png").write_bytes(b"png")
+    captions = write_caption(tmp_path / "captions", "01_overview")
+    (captions / "01_overview.png").symlink_to("../data/figures/fig1.png")
+    # Act
+    error = raised(lambda: claims.figure_source(captions / "01_overview.png", tmp_path))
+    # Assert
+    assert isinstance(
+        error, ValueError
+    ) and "save the figure as 01_overview.png" in str(error)

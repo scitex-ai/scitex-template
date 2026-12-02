@@ -10,8 +10,8 @@ come from `config/*.yaml` and paths from `config/PATH.yaml`.
 | `01_fetch_mnist.py` | MNIST via scitex-dataset -> `data/raw/mnist/mnist.npz` | `data/mnist/{X,y}_{train,test}.npy`, `dataset_record.json` |
 | `02_train_classifiers.py` | `data/mnist/*.npy` | `data/results/{pred_logreg,pred_svc}.npy`, `metrics.json`, `conf_mat_svc.csv`, `per_class_recall.csv` |
 | `03_compare_classifiers.py` | `y_test.npy`, both predictions | `data/results/mcnemar.json` |
-| `04_plot_figure.py` | test images, confusion matrix, per-class recall | `data/figures/panel_{a,b,c}_*.png` (+ recipes), `fig1_mnist.png` |
-| `05_register_claims.py` | the files named in `config/CLAIMS.yaml` | claims in the clew store, `\vclaim` values for the paper |
+| `04_plot_figure.py` | test images, confusion matrix, per-class recall | `data/figures/panel_{a,b,c}_*.png` (+ recipes), `01_mnist_overview.png` (named after its label `fig:01_mnist_overview`) |
+| `05_register_claims.py` | the files named in `config/CLAIMS.yaml`; every figure caption | value claims, one figure claim per `\label{fig:<name>}`, `\vclaim` values for the paper |
 
 Each output is written under `<script>_out/` and linked at the path above
 (`symlink_from_cwd=True`), so `data/` is a flat view of the latest results
