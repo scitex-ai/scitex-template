@@ -76,7 +76,7 @@ def test_the_template_ships_no_writer_engine():
 @pytest.mark.parametrize(
     ("link", "expected"),
     [
-        (FIGURE_LINK, RESEARCH / "data" / "figures" / "fig1_mnist.png"),
+        (FIGURE_LINK, RESEARCH / "data" / "figures" / "01_mnist_overview.png"),
         (BIB_LINK, RESEARCH / "data" / "literature" / "references.bib"),
     ],
 )

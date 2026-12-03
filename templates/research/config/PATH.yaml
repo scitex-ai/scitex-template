@@ -33,13 +33,18 @@ FIGURES:
   PANEL_DIGITS: f"./data/figures/panel_a_digits.png"
   PANEL_CONF_MAT: f"./data/figures/panel_b_conf_mat.png"
   PANEL_RECALL: f"./data/figures/panel_c_recall.png"
-  FIG1: f"./data/figures/fig1_mnist.png"
+  # A manuscript figure is saved under its LaTeX label's name: Figure 1 is
+  # \label{fig:01_mnist_overview}, so its file is 01_mnist_overview.png. The
+  # figure claim, the bundle's figz/ copy and the reader all use that name.
+  FIG1: f"./data/figures/01_mnist_overview.png"
 
 PAPER:
   # scitex-writer workspace. The manuscript text is committed here (alias
   # ./manuscript); `make paper-init` installs the writer engine around it.
   WORKSPACE: f"./.scitex/writer"
   PDF: f"./.scitex/writer/01_manuscript/manuscript.pdf"
+  # Figure captions (<name>.tex with \label{fig:<name>}) and their media links
+  FIGURE_CAPTIONS: f"./.scitex/writer/01_manuscript/contents/figures/caption_and_media"
 
 LIVE_PAPER:
   BUNDLE: f"./data/live_paper/bundle"
