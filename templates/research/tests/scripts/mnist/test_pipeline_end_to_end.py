@@ -12,15 +12,19 @@ byte-identical). The subprocess gets an explicit, minimal environment.
 """
 
 import os
+import re
 import shutil
 import subprocess
 
 import pytest
+import scitex_io as sio
 from conftest import PROJECT_ROOT
 
 DSN = os.environ.get("SCITEX_TEMPLATE_E2E_DSN")
+# .scitex/ itself travels: the manuscript is committed in .scitex/writer.
+# Only clew's regenerable runtime export (.scitex/clew/runtime) stays behind.
 COPY_IGNORE = shutil.ignore_patterns(
-    "*_out", "__pycache__", ".scitex", "data", ".git", "*.sif"
+    "*_out", "__pycache__", "runtime", "data", ".git", "*.sif"
 )
 pytestmark = pytest.mark.skipif(
     not DSN, reason="set SCITEX_TEMPLATE_E2E_DSN to an empty store to run the showcase"
@@ -53,7 +57,8 @@ def make_all(project):
         ["make", "PYTHON=python", "all"],
         cwd=project,
         env=make_env(),
-        capture_output=True, check=False,
+        capture_output=True,
+        check=False,
         text=True,
     )
 
@@ -64,7 +69,8 @@ def demo_fault(project, make_all):
         ["make", "PYTHON=python", "demo-fault"],
         cwd=project,
         env=make_env(),
-        capture_output=True, check=False,
+        capture_output=True,
+        check=False,
         text=True,
     )
 
@@ -84,6 +90,34 @@ def test_make_all_renders_the_live_paper(project, make_all):
     exists = site.is_file()
     # Assert
     assert exists
+
+
+def test_every_figz_file_has_a_matching_figure_claim(project, make_all):
+    # Arrange
+    bundle = project / "data/live_paper/bundle"
+    claims = sio.load(str(bundle / "claims.json"))["claims"]
+    figure_ids = {c["figure_id"] for c in claims if c["claim_type"] == "figure"}
+    # Act
+    stems = {p.stem for p in (bundle / "figz").iterdir()}
+    # Assert: non-empty, and figz/ and the figure claims name the same figures
+    assert stems and stems == figure_ids
+
+
+def test_each_figure_claim_is_named_after_its_manuscript_label(project, make_all):
+    # Arrange: \label{fig:<name>} of every caption the manuscript ships
+    captions = (
+        project / ".scitex/writer/01_manuscript/contents/figures/caption_and_media"
+    )
+    labels = {
+        m.group(1)
+        for tex in captions.glob("*.tex")
+        for m in re.finditer(r"\\label\{fig:([^{}]+)\}", tex.read_text())
+    }
+    claims = sio.load(str(project / "data/live_paper/bundle/claims.json"))["claims"]
+    # Act
+    figure_ids = {c["figure_id"] for c in claims if c["claim_type"] == "figure"}
+    # Assert: \ref{fig:<id>}, the claim and figz/<id>.<ext> share one name
+    assert labels and figure_ids == labels
 
 
 def test_demo_fault_catches_the_fault_and_restores_byte_identical(demo_fault):
