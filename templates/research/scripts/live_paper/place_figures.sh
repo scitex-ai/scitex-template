@@ -11,7 +11,8 @@
 # and the template saves each figure under its LaTeX label's name, so the
 # reader matches \ref{fig:<id>}, figz/<id>.<ext> and the claim by one name.
 # The list comes from the claims, never from a directory listing: a figure
-# that is not a registered claim is not shipped as evidence.
+# that is not a registered claim is not shipped as evidence. It fails when
+# two figure claims share a figure_id or figz/ holds a file no claim names.
 #
 # Usage: place_figures.sh <bundle dir>   (run from anywhere)
 
@@ -45,9 +46,16 @@ for claim in claims:
     source = Path(figure_path)
     if not source.is_file():
         sys.exit(f"figure claim {claim['claim_id']!r}: {source} does not exist")
+    if figure_id in {Path(name).stem for name in placed}:
+        sys.exit(f"two figure claims share figure_id {figure_id!r}")
     target = figz / f"{figure_id}{source.suffix.lower()}"
     shutil.copyfile(source, target)  # follows links: the reader refuses them
     placed.append(target.name)
+# figz/ ships exactly the figure claims' figures: a file no claim names is
+# a figure the reader would show without evidence.
+stray = sorted(p.name for p in figz.iterdir() if p.name not in placed)
+if stray:
+    sys.exit(f"{figz} holds files no figure claim names: {', '.join(stray)}")
 print(f"placed {len(placed)} figure(s) in {figz}: {', '.join(placed) or '-'}")
 PY
 
