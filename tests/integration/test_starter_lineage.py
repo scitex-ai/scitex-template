@@ -100,6 +100,15 @@ def test_starter_run_succeeds(recorded):
     assert ok, outcome.output
 
 
+def test_run_saves_the_recipe_the_abstract_names(recorded):
+    # Arrange
+    project, _, _ = recorded
+    # Act
+    recipe = project / "figures" / "sample_plot.yaml"
+    # Assert
+    assert recipe.is_file()
+
+
 def test_clew_verify_strict_passes(recorded):
     # Arrange
     project, env, _ = recorded

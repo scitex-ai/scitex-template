@@ -22,6 +22,9 @@ data/sample.csv. Check it with `clew verify`. Change the data, run this
 again, and the figure, the summary and the numbers in the abstract follow.
 """
 
+import os
+from pathlib import Path
+
 import figrecipe as fr
 import scitex_io as sio
 import scitex_session as sess
@@ -50,6 +53,23 @@ def plot_dose_response(table, cfg):
     ax.plot(table["dose_mg"], table["response"], "o-")
     ax.set_xytc(cfg.X_LABEL, cfg.Y_LABEL, cfg.TITLE)
     return fig
+
+
+def link_recipe(image_path):
+    """Give the figure's recipe the same stable name as its image.
+
+    ``stx.io.save(..., symlink_from_cwd=True)`` links the image (for example
+    ``figures/sample_plot.png``) to the run's output; figrecipe wrote the
+    recipe beside that output. Link ``figures/sample_plot.yaml`` to it too,
+    so the recipe the manuscript names opens in FigRecipe.
+    """
+    image = Path(image_path)
+    recipe = image.resolve().with_suffix(".yaml")
+    link = image.with_suffix(".yaml")
+    if link.is_symlink() or link.exists():
+        link.unlink()
+    link.symlink_to(os.path.relpath(recipe, link.parent.resolve()))
+    return link
 
 
 def resolve_pointer(document, pointer):
@@ -97,6 +117,7 @@ def main(
 
     fig = plot_dose_response(table, CONFIG.STARTER.FIGURE)
     sio.save(fig, eval(P.FIGURES.SAMPLE_PLOT), symlink_from_cwd=True)
+    link_recipe(eval(P.FIGURES.SAMPLE_PLOT))
 
     summary = summarize(table)
     summary_path = eval(P.RESULTS.SUMMARY)
