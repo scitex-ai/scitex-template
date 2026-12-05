@@ -6,6 +6,18 @@ All notable changes to `scitex-template` are documented here. Format follows
 
 ## [Unreleased]
 
+### Added
+- Starter pipeline for a minimal project whose sample claim has real lineage:
+  `add_starter_pipeline(project_dir, writer_dir=)` writes `data/sample.csv`,
+  `config/{PATH,STARTER}.yaml` and `scripts/analyze_sample.py` (one
+  `@stx.session` run: scitex-io load, figrecipe figure, summary, writer claims
+  for the two numbers the abstract cites). `record_starter_run()` runs it once
+  as a normal recorded run in the store the environment names and binds the
+  abstract's numbers (`\vclaim`); a failed run puts the plain abstract back.
+  `run_starter_pipeline()` runs the script only. End-to-end test: run, then
+  `clew verify --strict` passes and both claims are supported with an evidence
+  graph reaching `data/sample.csv` (needs `SCITEX_TEMPLATE_TEST_DSN`).
+
 ### Fixed
 - A failed cache refresh no longer serves the stale cached template silently
   (#81). `ensure_cache` refreshes with `git fetch --depth 1` + `reset --hard
