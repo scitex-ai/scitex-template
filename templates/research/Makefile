@@ -128,12 +128,17 @@ paper: claims
 	@echo "PDF: $(WORKSPACE)/01_manuscript/manuscript.pdf"
 
 # 7. Live paper (scitex-live-paper, evidence from scitex-clew)
+#    `clew verify` runs first so claims.json carries each claim's checked
+#    status, not "registered". It is not the gate here (`make verify` is): a
+#    claim that fails must still reach the live paper, which shows why.
+#    Figures come from the figure claims: figz/<figure_id>.<ext>.
 live-paper-build: paper
 	@rm -rf $(BUNDLE) $(SITE)
 	@mkdir -p $(BUNDLE)/figz
 	cp -f $(WORKSPACE)/01_manuscript/manuscript.pdf $(BUNDLE)/manuscript.pdf
-	cp -f data/figures/fig1_mnist.png $(BUNDLE)/figz/fig1_mnist.png
+	@$(CLEW) verify >/dev/null || echo "note: not every claim verifies; the live paper shows which (make verify for details)"
 	$(CLEW) export-claims --path $(BUNDLE)/claims.json --no-read-only
+	PYTHON=$(PYTHON) bash "$(CURDIR)/scripts/live_paper/place_figures.sh" $(BUNDLE)
 	$(CLEW) export-evidence --out $(BUNDLE)/evidence-report.json
 	$(LIVE_PAPER) validate $(BUNDLE)
 	$(LIVE_PAPER) render $(BUNDLE) --out $(SITE) \
