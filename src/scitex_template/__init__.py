@@ -10,6 +10,7 @@ from __future__ import annotations
 try:
     from importlib.metadata import PackageNotFoundError
     from importlib.metadata import version as _v
+
     try:
         __version__ = _v("scitex-template")
     except PackageNotFoundError:
@@ -36,8 +37,7 @@ else:
     def _missing_scitex_git(name):
         def _stub(*_a, **_k):
             raise ImportError(
-                f"{name} requires the scitex umbrella. "
-                "Install with: pip install scitex"
+                f"{name} requires the scitex umbrella. Install with: pip install scitex"
             )
 
         _stub.__name__ = name
@@ -87,6 +87,14 @@ from ._project.clone_singularity import TEMPLATE_REPO_URL as SINGULARITY_URL
 from ._project.clone_singularity import clone_singularity
 from ._project.clone_writer_directory import TEMPLATE_REPO_URL as PAPER_DIRECTORY_URL
 from ._project.clone_writer_directory import clone_writer_directory
+from ._starter import (
+    STARTER_CLAIM_IDS,
+    STARTER_SCRIPT,
+    StarterRun,
+    add_starter_pipeline,
+    record_starter_run,
+    run_starter_pipeline,
+)
 from .registry import find_template, load_registry
 
 
@@ -240,6 +248,13 @@ __all__ = [
     "clone_singularity",
     "clone_writer_directory",
     "get_available_templates_info",
+    # Starter pipeline (a minimal project's sample claim with real lineage)
+    "STARTER_CLAIM_IDS",
+    "STARTER_SCRIPT",
+    "StarterRun",
+    "add_starter_pipeline",
+    "record_starter_run",
+    "run_starter_pipeline",
     "get_code_template",
     "list_code_templates",
     "get_all_templates",

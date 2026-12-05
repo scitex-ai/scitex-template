@@ -6,6 +6,24 @@ All notable changes to `scitex-template` are documented here. Format follows
 
 ## [Unreleased]
 
+## [0.7.7] – 2026-12-06
+
+### Added
+- Starter pipeline for a minimal project whose sample claim has real lineage:
+  `add_starter_pipeline(project_dir, writer_dir=)` writes `data/sample.csv`,
+  `config/{PATH,STARTER}.yaml` and `scripts/analyze_sample.py` (one
+  `@stx.session` run: scitex-io load, figrecipe figure, summary, writer claims
+  for the two numbers the abstract cites). `record_starter_run()` runs it once
+  as a normal recorded run in the store the environment names and binds the
+  abstract's numbers (`\vclaim`); a failed run puts the plain abstract back.
+  `run_starter_pipeline()` runs the script only. End-to-end test: run, then
+  `clew verify --strict` passes and both claims are supported with an evidence
+  graph reaching `data/sample.csv` (needs `SCITEX_TEMPLATE_TEST_DSN`).
+- Research template: every manuscript figure is registered as a figure claim
+  and claims are verified before the live-paper bundle is exported; the
+  bundle's `figz/` holds exactly the figure claims (#91, #93). The template
+  ships its mirror config at `.scitex/git/publish.yaml` (scitex-git).
+
 ## [0.7.6] – 2026-11-28
 
 ### Changed

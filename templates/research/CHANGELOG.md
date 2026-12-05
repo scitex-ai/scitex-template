@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (live-paper bundle)
+- Every figure is now a figure claim. `make claims` registers one claim per
+  `\label{fig:<name>}` caption, sourced from the file the caption's media
+  links to. The figure is saved under its label's name (Figure 1:
+  `data/figures/01_mnist_overview.png`, formerly `fig1_mnist.png`), so
+  scitex-clew (>= 0.39) exports `figure_id: 01_mnist_overview` and the bundle
+  ships `figz/01_mnist_overview.png`. A figure file not named after its label
+  is refused.
+- The bundle's figures come from the figure claims
+  (`scripts/live_paper/place_figures.sh`), not from a hard-coded copy.
+- `make live-paper-build` runs `clew verify` before exporting, so
+  `claims.json` carries each claim's checked status instead of `registered`.
+
 ### Changed (manuscript location)
 - The manuscript text is committed in the writer workspace `.scitex/writer/`,
   with `manuscript/` kept as an alias link. The SciTeX Hub editor, your editor
