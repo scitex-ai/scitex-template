@@ -55,6 +55,8 @@ __all__ = [
 PAYLOAD = Path(__file__).resolve().parent / "payload"
 PROJECT_PAYLOAD = PAYLOAD / "project"
 
+#: Suffix of payload files that are project code (stripped when written).
+TEMPLATE_SUFFIX = ".tmpl"
 #: The script a project runs to record the starter's claims.
 STARTER_SCRIPT = "scripts/analyze_sample.py"
 #: Claims the starter registers (config/STARTER.yaml), cited by the abstract.
@@ -97,12 +99,25 @@ class StarterRun:
         return self.ok
 
 
+def _project_relpath(item: Path, source: Path) -> Path:
+    """Where a payload file lands: ``<name>.tmpl`` is written as ``<name>``.
+
+    Project scripts are stored as ``.py.tmpl``: they are files for the new
+    project, not code of this package, so the package's own import and
+    dependency checks do not treat their imports as package imports.
+    """
+    relative = item.relative_to(source)
+    if relative.suffix == TEMPLATE_SUFFIX:
+        relative = relative.with_suffix("")
+    return relative
+
+
 def _copy_missing(source: Path, destination: Path) -> list[Path]:
     written = []
     for item in sorted(source.rglob("*")):
         if item.is_dir() or "__pycache__" in item.parts:
             continue
-        target = destination / item.relative_to(source)
+        target = destination / _project_relpath(item, source)
         if target.exists() or target.is_symlink():
             continue  # a re-run only fills gaps; a user's file is never replaced
         target.parent.mkdir(parents=True, exist_ok=True)
