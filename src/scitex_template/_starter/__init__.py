@@ -55,6 +55,8 @@ __all__ = [
 PAYLOAD = Path(__file__).resolve().parent / "payload"
 PROJECT_PAYLOAD = PAYLOAD / "project"
 
+#: The script's switch for a host with no claim store.
+NO_CLAIMS_FLAG = "--no-claims"
 #: Suffix of payload files that are project code (stripped when written).
 TEMPLATE_SUFFIX = ".tmpl"
 #: The script a project runs to record the starter's claims.
@@ -170,6 +172,7 @@ def run_starter_pipeline(
     env: Mapping[str, str] | None = None,
     python: str | None = None,
     timeout: float = DEFAULT_TIMEOUT,
+    record: bool = True,
 ) -> StarterRun:
     """Run ``scripts/analyze_sample.py`` from the project root.
 
@@ -177,6 +180,10 @@ def run_starter_pipeline(
     scitex-clew record it in whichever store ``env`` names
     (``SCITEX_STORE_DSN``, ``SCITEX_CLEW_PROJECT``), else the caller's
     environment.
+
+    ``record=False`` is for a host with no claim store: the script runs with
+    ``--no-claims`` and ``SCITEX_CLEW_CAPTURE=0``, so it makes the figure and
+    the summary, registers nothing and never opens a store.
 
     Parameters
     ----------
@@ -188,16 +195,23 @@ def run_starter_pipeline(
         Interpreter to run the script with. Default: this one.
     timeout
         Seconds before the run is stopped and reported as failed.
+    record
+        Record the run and register the claims (default), or neither.
     """
     project = Path(project_dir)
     script = project / STARTER_SCRIPT
     if not script.is_file():
         return StarterRun(False, None, reason=f"{STARTER_SCRIPT} not found")
+    command = [python or sys.executable, STARTER_SCRIPT]
+    run_env = dict(os.environ if env is None else env)
+    if not record:
+        command.append(NO_CLAIMS_FLAG)
+        run_env["SCITEX_CLEW_CAPTURE"] = "0"
     try:
         done = subprocess.run(
-            [python or sys.executable, STARTER_SCRIPT],
+            command,
             cwd=project,
-            env=dict(os.environ if env is None else env),
+            env=run_env,
             stdin=subprocess.DEVNULL,
             capture_output=True,
             text=True,
