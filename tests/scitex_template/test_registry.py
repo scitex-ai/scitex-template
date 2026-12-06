@@ -9,7 +9,6 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-
 from scitex_template import find_template, load_registry, registry
 
 _MISSING = object()
@@ -165,3 +164,25 @@ class TestFindTemplate:
         entry = find_template("does-not-exist")
         # Assert
         assert entry is None
+
+
+class TestRegistryMatchesTemplateYaml:
+    """REGISTRY.yaml is what ``list-templates``/``show-info`` print; each
+    template's own template.yaml is what a template carries with it. They
+    drifted (research: two different descriptions), so pin them together."""
+
+    @pytest.mark.parametrize("field", ["description", "version"])
+    def test_registry_field_equals_template_yaml(self, field):
+        # Arrange
+        import yaml
+
+        entries = load_registry()
+        # Act
+        drift = {
+            e.id: (getattr(e, field), meta.get(field))
+            for e in entries
+            for meta in [yaml.safe_load((e.path / "template.yaml").read_text())]
+            if getattr(e, field) != meta.get(field)
+        }
+        # Assert
+        assert drift == {}

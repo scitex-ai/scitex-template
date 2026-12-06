@@ -24,11 +24,11 @@ templates:
     path: templates/singularity
 
   - id: research
-    description: MNIST showcase from literature and data to verified claims and a live paper
-    version: "0.2.0"
+    description: "Research project: MNIST showcase from literature and data to verified claims and a live paper"
+    version: "0.3.0"
     path: templates/research
 
   - id: paper
-    description: LaTeX manuscript scaffold — compile, manuscript, revision, supplementary
-    version: "0.1.0"
+    description: "Paper project on the scitex-writer workspace (.scitex/writer, alias paper/), created by scitex-writer create-project"
+    version: "0.2.0"
     path: templates/paper

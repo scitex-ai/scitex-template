@@ -24,6 +24,13 @@ find_template("research")   # TemplateEntry | None
 
 # Populate a target
 clone_template_from_cache("paper", "./paper", branch="main", force_refresh=True)
+
+# Align an existing project: add only missing files, never overwrite
+from scitex_template import align_template_from_cache, AlignResult
+
+res = align_template_from_cache("paper", ".", dry_run=True)   # AlignResult
+res.added, res.kept, res.conflicts
+align_template_from_cache("paper", ".")
 ```
 
 ## Legacy path — kept for back-compat

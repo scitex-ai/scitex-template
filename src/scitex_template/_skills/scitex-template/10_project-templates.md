@@ -1,187 +1,101 @@
 ---
 description: |
   [TOPIC] Project Templates
-  [DETAILS] Clone GitHub-hosted project scaffold templates for research, pip packages, Singularity containers, LaTeX manuscripts, and SciTeX modules.
+  [DETAILS] The six vendored project templates (pip-project, minimal, cloud-module, research, singularity, paper), how to clone one into a new directory or align an existing repository with one (`clone --into-existing`), what the research and paper templates lay down (the scitex-writer workspace `.scitex/writer`), and the legacy `clone_template` dispatcher.
 tags: [scitex-template-project-templates, scitex-template, scitex-package]
 ---
 
 # Project Templates
 
-Clone pre-built GitHub repository templates to start a new project with the correct directory structure, git history, and SciTeX integration baked in.
+Every template is vendored in the scitex-template repository under
+`templates/<id>/` and listed in `templates/REGISTRY.yaml`. `clone` copies one
+from the local cache (`~/.scitex/template/cache/`, a shallow clone refreshed
+on each call) into your target.
 
-## Unified Dispatcher
+## Template ids
 
-`clone_template` is the single entry point. All other clone functions are convenience wrappers around it.
+The ids are exactly what `scitex-template list-templates` prints:
+
+| id | what you get |
+|---|---|
+| `pip-project` | Generic pip-installable Python package (CI, tests, docs) |
+| `minimal` | Minimal scitex-* starter: src/tests/pyproject |
+| `cloud-module` | SciTeX Cloud workspace module (TypeScript + Python backend) |
+| `research` | Research project with the MNIST showcase: scholar -> dataset -> ml/stats -> figrecipe -> clew claims -> writer -> live paper |
+| `singularity` | Apptainer/Singularity recipe and build scripts |
+| `paper` | Paper project on the scitex-writer workspace (`.scitex/writer`, alias `paper/`) |
+
+## Clone into a new directory
+
+```bash
+scitex-template list-templates
+scitex-template show-info paper
+scitex-template clone paper ./my-paper
+scitex-template clone research ./my-study --branch develop   # template branch
+scitex-template clone research ./my-study --offline          # cache as-is, no network
+```
 
 ```python
-import scitex
+from scitex_template import clone_template_from_cache, load_registry
 
-# Canonical IDs
-scitex.template.clone_template("research",         "./my_experiment")
-scitex.template.clone_template("research_minimal", "./quick_study")
-scitex.template.clone_template("scitex_minimal",   "./minimal_project")
-scitex.template.clone_template("pip_project",      "./my_package")
-scitex.template.clone_template("singularity",      "./hpc_container")
-scitex.template.clone_template("paper_directory",  "./manuscript")
-scitex.template.clone_template("module",           "./my_module")
-scitex.template.clone_template("scitex_app",       "./my_app")
-
-# Aliases also work
-scitex.template.clone_template("minimal",      "./project")   # -> scitex_minimal
-scitex.template.clone_template("pip-project",  "./pkg")       # -> pip_project
-scitex.template.clone_template("paper",        "./paper")     # -> paper_directory
-scitex.template.clone_template("stx-module",   "./mod")       # -> module
-scitex.template.clone_template("app",          "./app")       # -> scitex_app
+clone_template_from_cache("paper", "./my-paper")
+[e.id for e in load_registry()]
 ```
 
-### Signature
+`clone` refuses a target that already has files (exit code 2). Every clone
+stamps `.scitex/template/MANIFEST.yaml` (template id/version, monorepo
+commit, generator version).
+
+## Align an existing repository
+
+```bash
+scitex-template clone paper . --into-existing --dry-run   # list what would be added
+scitex-template clone paper . --into-existing             # add only missing files
+```
 
 ```python
-def clone_template(
-    template_id: str,
-    project_dir: str,
-    git_strategy: Optional[str] = "child",
-    branch: Optional[str] = None,
-    tag: Optional[str] = None,
-    **kwargs,
-) -> bool
+from scitex_template import align_template_from_cache
+
+result = align_template_from_cache("research", ".", dry_run=True)
+result.added, result.kept, result.conflicts
 ```
 
-Returns `True` on success, `False` on failure (never raises). Extra `**kwargs` are forwarded to the underlying clone function (e.g., `include_dirs` for `research_minimal`).
+Only paths the target does not have are added. Nothing is overwritten or
+deleted, and nothing is written through a symlink: a symlink or a file where
+the template has a directory is reported under `conflicts` and skipped.
 
-## Individual Clone Functions
+## Paper and research: the scitex-writer workspace
 
-All share the same signature pattern:
+Both templates put the manuscript in the scitex-writer workspace
+`<project>/.scitex/writer` (the path `scitex-writer` and the SciTeX Hub resolve).
 
-```python
-def clone_*(
-    project_dir: str,
-    git_strategy: Optional[str] = "child",
-    branch: Optional[str] = None,
-    tag: Optional[str] = None,
-    **kwargs,
-) -> bool
-```
+- `paper` ships no workspace. `make paper-init` runs
+  `scitex-writer create-project . --git-strategy none --yes`, so the layout and
+  compile engine are the ones the installed scitex-writer pins. `paper` is a
+  relative symlink to `.scitex/writer`; `make compile` builds
+  `paper/01_manuscript/manuscript.pdf`.
+- `research` commits the manuscript text in `.scitex/writer` (alias
+  `manuscript/`) and runs `make paper-init` / `make paper` around it.
 
-### clone_research
+Both `.gitignore` files track scripts, config, `<script>_out/` summaries,
+figures and tables; they ignore session run records (`*_out/RUNNING/`,
+`*_out/FINISHED*/`), raw downloads, large binary formats, secrets, virtual
+environments and caches.
 
-Full end-to-end scientific research project. Clones from `https://github.com/ywatanabe1989/scitex-research-template.git`.
+## Legacy dispatcher (back-compat)
 
-```python
-scitex.template.clone_research("./my_experiment")
-scitex.template.clone_research("./my_experiment", branch="develop")
-scitex.template.clone_research("./my_experiment", tag="v1.0.0")
-```
+`clone_template(template_id, project_dir, git_strategy="child", branch=None,
+tag=None, **kwargs) -> bool` and the `clone_<name>` wrappers are still
+exported for existing callers. They use older ids (`research_minimal`,
+`scitex_minimal`, `pip_project`, `paper_directory`, `module`, `scitex_app`,
+plus aliases such as `paper` -> `paper_directory`) that are **not** the
+registry ids above, and `paper_directory` git-clones the scitex-writer
+repository itself rather than the `paper` template. New code should use
+`scitex-template clone` / `clone_template_from_cache`.
 
-### clone_research_minimal
+## MCP
 
-Manuscript-only subset of the research template. Clones scitex-writer and keeps only the writer-relevant directories.
-
-```python
-scitex.template.clone_research_minimal("./quick_study")
-
-# Custom subset of directories to keep
-scitex.template.clone_research_minimal(
-    "./custom",
-    include_dirs=["00_shared", "01_manuscript", "scripts"],
-)
-```
-
-Default `include_dirs` = `["00_shared", "01_manuscript", "02_supplementary", "03_revision", "scripts", "compile.sh", "Makefile", "config"]`
-
-### clone_pip_project
-
-Python pip-installable package with CI/CD, tests, and pyproject.toml. Clones from `https://github.com/ywatanabe1989/pip-project-template.git`.
-
-```python
-scitex.template.clone_pip_project("./my_package")
-```
-
-### clone_singularity
-
-HPC Singularity container project. Clones from `https://github.com/ywatanabe1989/singularity_template.git`.
-
-```python
-scitex.template.clone_singularity("./hpc_container")
-```
-
-### clone_writer_directory
-
-Standalone LaTeX manuscript directory. Clones from `https://github.com/ywatanabe1989/scitex-writer.git` on the `main` branch.
-
-```python
-scitex.template.clone_writer_directory("./manuscript")
-scitex.template.clone_writer_directory("./manuscript", tag="v2.0.0")
-```
-
-### clone_module
-
-SciTeX workspace module project. Tries GitHub first (`https://github.com/ywatanabe1989/scitex-template-cloud-module.git`), falls back to inline scaffold on failure.
-
-```python
-scitex.template.clone_module("./my_module")
-```
-
-Inline scaffold structure:
-```
-my_module/
-├── module.py          # @stx.module decorated entry point
-├── manifest.yaml      # name, icon, category, version, min_scitex_version
-├── requirements.txt
-├── README.md
-└── tests/
-    └── test_module.py
-```
-
-### clone_scitex_minimal
-
-Minimal SciTeX workspace layout (writer + scholar directories only).
-
-```python
-scitex.template.clone_scitex_minimal("./workspace")
-```
-
-## Internals: What clone_project Does
-
-All clone functions delegate to `clone_project`, which executes these steps in order:
-
-1. Validate that target directory does not already exist
-2. Check `~/.scitex/templates/<name>` cache; validate against remote HEAD hash
-3. If cache valid: copy from cache; else: `git clone` to tempdir, then update cache
-4. If `git_strategy != "origin"`: remove `.git` from cloned copy
-5. If `include_dirs` specified: remove all top-level items not in the list (preserves dotfiles, LICENSE, README.md)
-6. Rename package placeholder directories to `project_name`
-7. Update string references (package names) throughout text files
-8. Run `setup_scholar_writer_integration` (creates bibliography symlink if writer layout detected)
-9. Apply git strategy (see [git-strategies.md](git-strategies.md))
-
-## Discovering Available Templates
-
-```python
-# Returns list of dicts: id, name, description, github_url, use_case, tree
-templates = scitex.template.get_available_templates_info()
-for t in templates:
-    print(f"{t['id']}: {t['description']}")
-    print(t['tree'])
-```
-
-Available `id` values returned: `"minimal"`, `"research"`, `"app"`.
-
-## MCP Interface
-
-```
-template_clone_template  — clone a project template
-```
-
-```json
-{
-  "template_id": "research",
-  "project_name": "my_experiment",
-  "target_dir": "/home/user/projects",
-  "git_strategy": "child",
-  "branch": null,
-  "tag": null
-}
-```
-
-Returns: `{ "success": true, "project_path": "/home/user/projects/my_experiment", "template": "research", ... }`
+`list_templates`, `get_template_info`, `clone_template`,
+`list_git_strategies`, `get_code_template`, `list_code_templates`
+(`scitex-template mcp list-tools -v`). The MCP `clone_template` tool goes
+through the legacy dispatcher.

@@ -1,6 +1,7 @@
 """Tests for scitex_template.cli."""
 
 import json
+import re
 
 import pytest
 from click.testing import CliRunner
@@ -100,3 +101,17 @@ class TestVersion:
         result = runner.invoke(main, ["-V"])
         # Assert
         assert result.output.strip()
+
+
+class TestCloneHelp:
+    def test_clone_help_examples_use_registered_template_ids(self, runner):
+        # Arrange
+        from scitex_template.registry import load_registry
+
+        help_text = runner.invoke(main, ["clone", "--help"]).output
+        used = set(re.findall(r"scitex-template clone (\S+)", help_text))
+        known = {e.id for e in load_registry()}
+        # Act
+        unknown = sorted(used - known)
+        # Assert
+        assert (bool(used), unknown) == (True, [])
