@@ -48,6 +48,7 @@ else:
     init_git_repo = _missing_scitex_git("init_git_repo")
     remove_child_git = _missing_scitex_git("remove_child_git")
 
+from ._align import AlignResult, align_template_from_cache
 from ._cache import clone_template_from_cache
 from ._code._code_templates import (
     CODE_TEMPLATES,
@@ -236,6 +237,8 @@ __all__ = [
     "clone_template",
     "clone_template_result",
     "clone_template_from_cache",
+    "align_template_from_cache",
+    "AlignResult",
     "find_template",
     "load_registry",
     "CloneOutcome",

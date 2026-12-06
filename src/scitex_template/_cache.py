@@ -17,8 +17,9 @@ from __future__ import annotations
 import shutil
 import subprocess
 import warnings
-from datetime import datetime, timezone
+from datetime import UTC, datetime, timezone
 from pathlib import Path
+
 from scitex_config._ecosystem import local_state
 
 MONOREPO_URL = "https://github.com/ywatanabe1989/scitex-template.git"
@@ -45,8 +46,8 @@ def _cached_commit(cache_root: Path) -> str:
     if len(parts) != 2:
         return "an unknown commit"
     sha, epoch = parts[0], int(parts[1])
-    when = datetime.fromtimestamp(epoch, tz=timezone.utc)
-    age = (datetime.now(timezone.utc) - when).days
+    when = datetime.fromtimestamp(epoch, tz=UTC)
+    age = (datetime.now(UTC) - when).days
     return f"{sha} ({when.date().isoformat()}, {age} days old)"
 
 
@@ -123,6 +124,37 @@ def ensure_cache(
     return CACHE_ROOT
 
 
+def resolve_template_source(
+    template_id: str,
+    branch: str = "main",
+    force_refresh: bool = False,
+    offline: bool = False,
+):
+    """Ensure the cache, then return ``(entry, source_dir, cache_root)``.
+
+    Raises:
+        CacheRefreshError: if the cache cannot be refreshed (not offline).
+        KeyError: if ``template_id`` is not in the registry.
+    """
+    from .registry import find_template
+
+    cache_root = ensure_cache(
+        branch=branch, force_refresh=force_refresh, offline=offline
+    )
+    entry = find_template(template_id)
+    if entry is None:
+        raise KeyError(
+            f"template {template_id!r} is not in the registry. "
+            f"Available: see scitex_template.registry.load_registry()"
+        )
+    # entry.path resolves against registry_root(). If the editable checkout
+    # exists, it wins; otherwise it resolves to CACHE_ROOT/templates/<id>/.
+    source = entry.path
+    if not source.exists():
+        source = cache_root / "templates" / template_id
+    return entry, source, cache_root
+
+
 def clone_template_from_cache(
     template_id: str,
     target: str | Path,
@@ -144,33 +176,18 @@ def clone_template_from_cache(
         KeyError: if ``template_id`` is not in the registry.
         FileExistsError: if ``target`` exists and is non-empty.
     """
-    from .registry import find_template
-
-    cache_root = ensure_cache(
-        branch=branch, force_refresh=force_refresh, offline=offline
+    entry, source, cache_root = resolve_template_source(
+        template_id, branch=branch, force_refresh=force_refresh, offline=offline
     )
-
-    # Refresh the registry from the cache view (not the editable checkout)
-    # by importing against cache_root.
-    entry = find_template(template_id)
-    if entry is None:
-        raise KeyError(
-            f"template {template_id!r} is not in the registry. "
-            f"Available: see scitex_template.registry.load_registry()"
-        )
 
     target_path = Path(target)
     if target_path.exists() and any(target_path.iterdir()):
-        raise FileExistsError(f"target {target_path} already exists and is not empty")
+        raise FileExistsError(
+            f"target {target_path} already exists and is not empty. "
+            f"To add only the template files it is missing (never overwriting), "
+            f"use: scitex-template clone {template_id} {target_path} --into-existing"
+        )
     target_path.mkdir(parents=True, exist_ok=True)
-
-    # entry.path resolves against registry_root(). If the editable checkout
-    # exists, it wins; otherwise it resolves to CACHE_ROOT/templates/<id>/.
-    source = entry.path
-    if not source.exists():
-        # Registry resolved to editable checkout but that's not the cache.
-        # Fall back to cache explicitly.
-        source = cache_root / "templates" / template_id
 
     for child in source.iterdir():
         dst = target_path / child.name
@@ -246,7 +263,7 @@ def _write_manifest(target_path: Path, entry, *, branch: str, cache_root: Path) 
         "generator": {
             "scitex_template_version": _generator_version(),
         },
-        "prepared_at": datetime.now(timezone.utc)
+        "prepared_at": datetime.now(UTC)
         .isoformat(timespec="seconds")
         .replace("+00:00", "Z"),
     }
