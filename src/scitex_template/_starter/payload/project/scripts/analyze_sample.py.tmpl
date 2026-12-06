@@ -20,6 +20,10 @@ scitex-clew records the run's inputs, script and outputs on its own, so each
 claim traces back: claim <- results/sample_summary.json <- this run <-
 data/sample.csv. Check it with `clew verify`. Change the data, run this
 again, and the figure, the summary and the numbers in the abstract follow.
+
+Without a claim store (``--no-claims``), step 3 is skipped: the figure and
+the summary are made, nothing is registered. Run it again where a store is
+available to record the claims.
 """
 
 import os
@@ -104,6 +108,7 @@ def register_claims(workspace, summary, summary_path, claims, logger):
 
 @sess.session
 def main(
+    no_claims: bool = False,
     CONFIG=sess.INJECTED,
     plt=sess.INJECTED,
     COLORS=sess.INJECTED,
@@ -123,13 +128,16 @@ def main(
     summary_path = eval(P.RESULTS.SUMMARY)
     sio.save(summary, summary_path, symlink_from_cwd=True)
 
-    register_claims(
-        eval(P.PAPER.WORKSPACE),
-        summary,
-        summary_path,
-        CONFIG.STARTER.CLAIMS,
-        logger,
-    )
+    if no_claims:
+        logger.info("--no-claims: nothing registered (run again with a claim store)")
+    else:
+        register_claims(
+            eval(P.PAPER.WORKSPACE),
+            summary,
+            summary_path,
+            CONFIG.STARTER.CLAIMS,
+            logger,
+        )
     logger.info(f"Figure -> {eval(P.FIGURES.SAMPLE_PLOT)}; summary -> {summary_path}")
     return 0
 
