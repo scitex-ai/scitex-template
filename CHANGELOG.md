@@ -28,6 +28,12 @@ All notable changes to `scitex-template` are documented here. Format follows
 
 ### Fixed
 - `clone --help` used the template id `app`, which is not in the registry.
+- `import scitex_template` works on Python 3.10 again (`_cache.py` used
+  `datetime.UTC`, which exists only from 3.11). A source-level test now
+  rejects 3.11+ syntax and stdlib names, since CI has no 3.10 leg.
+- `scitex-template-mcp` crashed at start (`'Server' object has no attribute
+  'list_tools'`) when pip resolved mcp 2.x, which removed the decorator API
+  the server uses. The `mcp` and `dev` extras now require `mcp<2`.
 - The research description in `templates/REGISTRY.yaml` (what
   `list-templates` prints) differed from `templates/research/template.yaml`;
   both agree now and a test pins every template's version and description.
