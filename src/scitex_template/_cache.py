@@ -17,7 +17,7 @@ from __future__ import annotations
 import shutil
 import subprocess
 import warnings
-from datetime import UTC, datetime, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 from scitex_config._ecosystem import local_state
@@ -46,8 +46,8 @@ def _cached_commit(cache_root: Path) -> str:
     if len(parts) != 2:
         return "an unknown commit"
     sha, epoch = parts[0], int(parts[1])
-    when = datetime.fromtimestamp(epoch, tz=UTC)
-    age = (datetime.now(UTC) - when).days
+    when = datetime.fromtimestamp(epoch, tz=timezone.utc)
+    age = (datetime.now(timezone.utc) - when).days
     return f"{sha} ({when.date().isoformat()}, {age} days old)"
 
 
@@ -263,7 +263,7 @@ def _write_manifest(target_path: Path, entry, *, branch: str, cache_root: Path) 
         "generator": {
             "scitex_template_version": _generator_version(),
         },
-        "prepared_at": datetime.now(UTC)
+        "prepared_at": datetime.now(timezone.utc)
         .isoformat(timespec="seconds")
         .replace("+00:00", "Z"),
     }
