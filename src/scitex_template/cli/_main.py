@@ -109,7 +109,7 @@ def list_cmd(ctx: click.Context, as_json: bool) -> None:
       $ scitex-template list-templates
       $ scitex-template list-templates --json
     """
-    from .registry import load_registry
+    from ..registry import load_registry
 
     as_json = as_json or bool(ctx.obj.get("as_json"))
 
@@ -148,7 +148,7 @@ def info_cmd(ctx: click.Context, template_id: str, as_json: bool) -> None:
       $ scitex-template show-info minimal
       $ scitex-template show-info research --json
     """
-    from .registry import find_template
+    from ..registry import find_template
 
     as_json = as_json or bool(ctx.obj.get("as_json"))
 
@@ -237,7 +237,7 @@ def clone_cmd(
             f"(branch={branch}, force_refresh={force_refresh}, offline={offline})"
         )
         return
-    from ._cache import CacheRefreshError, clone_template_from_cache
+    from .._cache import CacheRefreshError, clone_template_from_cache
 
     try:
         out = clone_template_from_cache(
@@ -261,8 +261,8 @@ def clone_cmd(
 
 def _align_cmd(template_id, target, branch, force_refresh, offline, dry_run) -> None:
     """``clone --into-existing``: add missing files, report the rest."""
-    from ._align import align_template_from_cache
-    from ._cache import CacheRefreshError
+    from .._align import align_template_from_cache
+    from .._cache import CacheRefreshError
 
     try:
         res = align_template_from_cache(
@@ -312,7 +312,7 @@ def cache_refresh_cmd(branch: str, dry_run: bool, yes: bool) -> None:
     if dry_run:
         click.echo(f"DRY RUN — would refresh cache (branch={branch})")
         return
-    from ._cache import ensure_cache
+    from .._cache import ensure_cache
 
     root = ensure_cache(branch=branch, force_refresh=True)
     click.echo(f"refreshed cache at {root}")
@@ -370,8 +370,8 @@ def list_python_apis(ctx: click.Context, verbose: int, as_json: bool) -> None:
 
 
 # -- Hidden deprecated names and the MCP group (own modules) ---------------
-from ._cli_deprecated import DEPRECATED_COMMANDS
-from ._cli_mcp import mcp
+from ._deprecated import DEPRECATED_COMMANDS
+from ._mcp import mcp
 
 for _cmd in DEPRECATED_COMMANDS:
     main.add_command(_cmd)
