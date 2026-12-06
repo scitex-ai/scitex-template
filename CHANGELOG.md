@@ -6,13 +6,15 @@ All notable changes to `scitex-template` are documented here. Format follows
 
 ## [Unreleased]
 
-## [0.7.7] – 2026-12-06
+## [0.7.8] – 2026-12-06
 
 ### Added
 - `run_starter_pipeline(..., record=False)` for a host with no claim store:
   the starter script runs with `--no-claims` and `SCITEX_CLEW_CAPTURE=0`, so a
   new project still gets its figure and summary while nothing is registered
   and no store is opened or created. Run it again with a store to record.
+
+## [0.7.7] – 2026-12-06
 
 ### Added
 - Starter pipeline for a minimal project whose sample claim has real lineage:
