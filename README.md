@@ -168,28 +168,36 @@ scitex-template refresh-cache              # force re-clone
 <br>
 
 Install with `pip install scitex-template[mcp]` and the package exposes
-async handlers (`template_list`, `template_info`, `template_clone`,
-`template_cache_refresh`) over MCP — agents can scaffold projects without
+async handlers (`list_templates`, `get_template_info`, `clone_template`,
+`list_git_strategies`, `get_code_template`, `list_code_templates`) over MCP — agents can scaffold projects without
 running Python themselves.
 
 </details>
 
-## Template repos
+## Templates
 
-`scitex-template` clones from these external repositories:
+All templates are vendored in this repository under `templates/<id>/` and
+listed in `templates/REGISTRY.yaml` (each template's `template.yaml` carries
+the same id, version and description):
 
-| Template id | Repo |
+| Template id | What it is |
 |---|---|
-| `research` | [scitex-research-template](https://github.com/ywatanabe1989/scitex-research-template) |
-| `app` / `pip` | [pip-project-template](https://github.com/ywatanabe1989/pip-project-template) |
-| `cloud-module` | [scitex-template-cloud-module](https://github.com/ywatanabe1989/scitex-template-cloud-module) |
-| `minimal` | [scitex-minimal-template](https://github.com/ywatanabe1989/scitex-minimal-template) |
-| `singularity` | [singularity_template](https://github.com/ywatanabe1989/singularity_template) |
-| `paper` | [paper-template](https://github.com/ywatanabe1989/paper-template) |
+| `pip-project` | Generic pip-installable Python package (CI, tests, docs) |
+| `minimal` | Minimal scitex-* starter: src/tests/pyproject |
+| `cloud-module` | SciTeX Cloud workspace module (TypeScript + Python backend) |
+| `research` | Research project with the MNIST showcase, literature to live paper |
+| `singularity` | Apptainer/Singularity recipe and build scripts |
+| `paper` | Paper project on the scitex-writer workspace (`.scitex/writer`, alias `paper/`) |
 
-<sub><b>Table 1.</b> External template repositories cloned by `scitex-template`, keyed by template id.</sub>
+<sub><b>Table 1.</b> Templates vendored in this repository, keyed by the id `scitex-template clone` takes.</sub>
 
-A future revision may vendor these as `templates/<id>/` subdirs in this repo so the cloner and the templates ship in lockstep.
+To bring an existing repository in line with a template without touching
+what is already there:
+
+```bash
+scitex-template clone paper . --into-existing --dry-run   # what would be added
+scitex-template clone paper . --into-existing             # add only missing files
+```
 
 ## Dependency notes
 
