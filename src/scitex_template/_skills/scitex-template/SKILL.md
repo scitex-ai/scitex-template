@@ -8,7 +8,9 @@ description: |
   [WHEN] Starting a new SciTeX-flavored project (pip package, research repo,
   paper, container, or cloud module) and you want the canonical layout.
   [HOW] `scitex-template clone <id> <target>`, or `from scitex_template
-  import clone_template_from_cache`. MCP: `template_clone`, `template_list`.
+  import clone_template_from_cache`; add a template's missing files to an
+  existing repo with `clone <id> <dir> --into-existing`. MCP: `list_templates`,
+  `get_template_info`, `clone_template`.
 user-invocable: false
 tags: [scitex-template]
 invocation:
@@ -33,7 +35,7 @@ stays ~100 KB; content populated on first use by a shallow-clone into
 | `cloud-module` | SciTeX Cloud workspace module (TS + Python) |
 | `research` | Full research project + writer + scholar + MNIST |
 | `singularity` | Apptainer/Singularity recipe + build scripts |
-| `paper` | LaTeX manuscript scaffold |
+| `paper` | Paper project on the scitex-writer workspace (`.scitex/writer`, alias `paper/`) |
 
 ## Public surface
 
@@ -41,6 +43,7 @@ stays ~100 KB; content populated on first use by a shallow-clone into
 scitex-template list-templates            # enumerate templates
 scitex-template show-info research        # one template's metadata
 scitex-template clone research ./my-proj  # populate from cache
+scitex-template clone paper . --into-existing --dry-run  # align an existing repo
 scitex-template refresh-cache             # re-clone monorepo
 ```
 
@@ -52,8 +55,8 @@ for entry in load_registry():
     print(entry.id, entry.version, entry.description)
 ```
 
-MCP tools: `template_list`, `template_info`, `template_clone`,
-`template_cache_refresh`.
+MCP tools: `list_templates`, `get_template_info`, `clone_template`,
+`list_git_strategies`, `get_code_template`, `list_code_templates`.
 
 ## Sub-skills
 
