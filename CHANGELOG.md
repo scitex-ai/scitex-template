@@ -6,6 +6,40 @@ All notable changes to `scitex-template` are documented here. Format follows
 
 ## [Unreleased]
 
+## [0.7.9] – 2026-12-07
+
+### Added
+- `scitex-template clone <id> <dir> --into-existing` (Python:
+  `align_template_from_cache`, returns `AlignResult`): add a template's
+  missing files to an existing repository. Never overwrites, deletes, or
+  writes through a symlink; conflicts are listed and skipped. With
+  `--dry-run` it lists every file it would add.
+
+### Changed
+- `templates/paper` (0.2.0) is now a paper project on the scitex-writer
+  workspace: `make paper-init` runs `scitex-writer create-project`, `paper`
+  is an alias of `.scitex/writer`, and the template ships Makefile, README
+  and .gitignore only. The pre-writer scaffold (manuscript/, revision/,
+  supplementary/, its compile scripts, the ChatGPT/OPENAI_API_KEY helpers and
+  a stray `.compile.sh.PyyVm1`) is removed.
+- `templates/research/.gitignore` (research 0.3.0) no longer ignores any path
+  containing "old", every png/pdf/csv/txt, `data/*` or `scripts/**/*_out/`.
+  It tracks script outputs, figures and tables and ignores session run
+  records (`*_out/RUNNING/`, `*_out/FINISHED*/`), raw downloads, large binary
+  formats, secrets, virtual environments and caches.
+
+### Fixed
+- `clone --help` used the template id `app`, which is not in the registry.
+- `import scitex_template` works on Python 3.10 again (`_cache.py` used
+  `datetime.UTC`, which exists only from 3.11). A source-level test now
+  rejects 3.11+ syntax and stdlib names, since CI has no 3.10 leg.
+- `scitex-template-mcp` crashed at start (`'Server' object has no attribute
+  'list_tools'`) when pip resolved mcp 2.x, which removed the decorator API
+  the server uses. The `mcp` and `dev` extras now require `mcp<2`.
+- The research description in `templates/REGISTRY.yaml` (what
+  `list-templates` prints) differed from `templates/research/template.yaml`;
+  both agree now and a test pins every template's version and description.
+
 ## [0.7.8] – 2026-12-06
 
 ### Added
