@@ -9,7 +9,8 @@ scitex_ml.metrics. This is the compute-heavy step (`make hpc` can run it
 on a Slurm cluster instead).
 
 Outputs: per-classifier test predictions (.npy), metrics.json (accuracy,
-balanced accuracy, MCC), the SVC confusion matrix and per-class recall.
+balanced accuracy, MCC), the results table (one row per classifier, .csv),
+the SVC confusion matrix and per-class recall.
 """
 
 import numpy as np
@@ -47,6 +48,24 @@ def evaluate(y_true, y_pred):
     }
 
 
+#: Columns of the results table, in order (each a key of evaluate()).
+TABLE_COLUMNS = ("accuracy", "balanced_accuracy", "mcc", "n_errors")
+
+
+def classifier_table(metrics, classifiers):
+    """One row per classifier: its key, display label and test metrics."""
+    return pd.DataFrame(
+        [
+            {
+                "key": key,
+                "classifier": spec.LABEL,
+                **{column: metrics[key][column] for column in TABLE_COLUMNS},
+            }
+            for key, spec in classifiers.items()
+        ]
+    )
+
+
 @sess.session
 def main(
     CONFIG=sess.INJECTED,
@@ -79,6 +98,12 @@ def main(
         logger.success(f"{spec.NAME}: accuracy={metrics[key]['accuracy']:.4f}")
 
     sio.save(metrics, eval(CONFIG.PATH.RESULTS.METRICS), symlink_from_cwd=True)
+    sio.save(
+        classifier_table(metrics, CONFIG.MNIST.CLASSIFIERS),
+        eval(CONFIG.PATH.RESULTS.CLASSIFIER_TABLE),
+        symlink_from_cwd=True,
+        index=False,
+    )
 
     labels = sorted(np.unique(y_test).tolist())
     conf_mat = scitex_ml.metrics.calc_conf_mat(

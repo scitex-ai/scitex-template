@@ -80,7 +80,7 @@ def plot_recall(recall, cfg):
     ax.set_xticks(DIGITS)
     ax.set_ylim(cfg.Y_MIN, 1)
     ax.set_xytc("Digit", "Recall (test set)", "Per-class recall", caption=cfg.CAPTION)
-    ax.legend()
+    ax.legend(loc=cfg.LEGEND_LOC)
     return fig
 
 
@@ -119,10 +119,13 @@ def main(
         sio.save(fig, path, symlink_from_cwd=True)  # stx-allow: STX-FM019
 
     order = [eval(P.FIGURES.PANEL_DIGITS), eval(P.FIGURES.PANEL_CONF_MAT), eval(P.FIGURES.PANEL_RECALL)]
-    # Panels keep their rendered mm size; the canvas is sized to fit them.
+    # Tiled (mosaic) composition: each panel keeps its rendered mm size,
+    # placed gap_mm apart; the canvas is sized to fit them. figrecipe places
+    # the A-C labels outside each panel's tick labels and titles.
+    names = [chr(ord("A") + i) for i in range(len(order))]
     fig, _ = fr.compose(
-        sources={(0, i): recipe_of(path) for i, path in enumerate(order)},
-        layout=(1, len(order)),
+        layout=[names],
+        sources={name: recipe_of(path) for name, path in zip(names, order)},
         gap_mm=CONFIG.FIGURE.COMPOSE.GAP_MM,
         panel_labels=True,
     )

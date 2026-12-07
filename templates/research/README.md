@@ -16,6 +16,13 @@ number: each result in the manuscript is a **registered claim** that points
 to the file and the field it was read from, every file points to the run
 that wrote it, and the **live paper** shows which of those links still hold.
 
+The manuscript registers a claim of every kind the live paper lists:
+**values** (the accuracies, the training-set size), a key **sentence** whose
+numbers are filled from data, a **statistic** (McNemar's test, typeset from
+its fields), a results **table** whose every cell is a claim, and the
+**figure**. All are declared in `config/CLAIMS.yaml` (the figure is found
+from its caption) and checked by `clew verify --strict`.
+
 ## Quick start
 
 ```bash
@@ -72,11 +79,12 @@ holds this bundle. To open a bundle yourself:
 
 ### What the live paper does not check
 
-Only registered claims are assessed. A number typed into the text, a
-sentence such as "the SVM outperformed logistic regression", or the
-`p < 0.001` next to a registered chi-square is not checked. Registering a
-number (an entry in `config/CLAIMS.yaml` and `\clewval{<id>}` in the text)
-is what makes it checkable.
+Only registered claims are assessed. A number typed into the text (the
+dataset sizes in the Methods) or an unregistered sentence is not checked; in
+a registered sentence only its numbers are checked, not its wording, and the
+`p < 0.001` of the registered McNemar test is shown, not compared digit by
+digit. Registering a claim (an entry in `config/CLAIMS.yaml` and
+`\clewval{<id>}` in the text) is what makes it checkable.
 
 ### Provenance marks in the PDF
 
@@ -100,7 +108,7 @@ live paper boxes. Set `clew_presentation: off` to compile without them.
 | `stats` | McNemar's test on the paired test-set outcomes | scitex-stats |
 | `figures` | Three panels in mm (SCITEX style), composed from their recipes | figrecipe |
 | `notebook` | The same contract in a notebook, executed and verified | scitex-notebook |
-| `claims` | Register every number of `config/CLAIMS.yaml` with its locator | scitex-writer -> scitex-clew |
+| `claims` | Register every claim of `config/CLAIMS.yaml` (values, sentence, statistic, table cells) and the figure, each with its locator; write the table's CSV | scitex-writer -> scitex-clew |
 | `paper` | Compile the manuscript (`.scitex/writer/`, alias `manuscript/`) to PDF | scitex-writer |
 | `live-paper-build` | Bundle (`clew export-live-paper`: PDF, claims, evidence, figures, claim positions, citation verdicts) + static site in `data/live_paper/site/` | scitex-clew, scitex-live-paper |
 | `live-paper` | Serve the bundle in the standalone Live Paper viewer (the reader SciTeX Hub shows) | scitex-live-paper |

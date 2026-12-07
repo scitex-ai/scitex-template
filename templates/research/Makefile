@@ -36,7 +36,8 @@ BUNDLE     := data/live_paper/bundle
 SITE       := data/live_paper/site
 LP_HOST    ?= 127.0.0.1
 LP_PORT    ?= 8765
-CLAIM_IDS   = $$($(PYTHON) -c "import yaml;print(' '.join(i['ID'] for i in yaml.safe_load(open('config/CLAIMS.yaml'))['ITEMS']))")
+# Every declared claim (values, sentences, statistics, tables) of config/CLAIMS.yaml
+CLAIM_IDS   = $$($(PYTHON) -c "import yaml;c=yaml.safe_load(open('config/CLAIMS.yaml'));print(' '.join(i['ID'] for k in ('ITEMS','SENTENCES','STATISTICS','TABLES') for i in c.get(k) or []))")
 
 help:
 	@echo ""
@@ -104,7 +105,8 @@ notebook:
 	scitex-notebook check-notebook notebooks/01_count_classes.ipynb
 	scitex-notebook verify-notebook notebooks/01_count_classes.ipynb
 
-# 5. Claims: register every number of config/CLAIMS.yaml (writer -> clew)
+# 5. Claims: register every claim of config/CLAIMS.yaml (values, sentences,
+#    statistics, table cells) and the figure (writer -> clew)
 claims: paper-init
 	$(PYTHON) $(MNIST_DIR)/05_register_claims.py
 
