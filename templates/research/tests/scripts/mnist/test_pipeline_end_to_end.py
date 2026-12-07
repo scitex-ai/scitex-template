@@ -120,6 +120,30 @@ def test_each_figure_claim_is_named_after_its_manuscript_label(project, make_all
     assert labels and figure_ids == labels
 
 
+def test_every_clewval_value_is_boxed_in_the_live_paper(project, make_all):
+    # Arrange: the claim ids the manuscript writes as \clewval{<id>}
+    contents = project / ".scitex/writer/01_manuscript/contents"
+    cited = {
+        m.group(1)
+        for tex in contents.rglob("*.tex")
+        for m in re.finditer(r"\\clewval\{([^{}]+)\}", tex.read_text())
+    }
+    anchors = sio.load(str(project / "data/live_paper/bundle/pdf-anchors.json"))
+    # Act
+    boxed = cited & set(anchors["anchors"])
+    # Assert: the reader can frame every provenance-marked value
+    assert cited and boxed == cited
+
+
+def test_bundle_carries_the_citation_verdicts(project, make_all):
+    # Arrange
+    verdicts = project / "data/live_paper/bundle/citation-verification.json"
+    # Act
+    citations = sio.load(str(verdicts))["citations"]
+    # Assert
+    assert citations
+
+
 def test_demo_fault_catches_the_fault_and_restores_byte_identical(demo_fault):
     # Arrange: `make demo-fault` ran in the fixture
     # Act

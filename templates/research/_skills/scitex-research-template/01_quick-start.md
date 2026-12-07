@@ -38,7 +38,7 @@ mkdir scripts/my_topic
 
 Write `@scitex_session.session` scripts (see
 [11_writing-scripts.md](11_writing-scripts.md)), declare the numbers you
-report in `config/CLAIMS.yaml`, and write them as `\vclaim{<id>}` in
+report in `config/CLAIMS.yaml`, and write them as `\clewval{<id>}` in
 `manuscript/` (see [12_showcase-flow.md](12_showcase-flow.md)).
 
 ## 5. Day-to-day

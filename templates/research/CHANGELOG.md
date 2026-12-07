@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (provenance marks)
+- The showcase manuscript compiles with provenance marks
+  (`clew_presentation: on` in `.scitex/writer/config.yaml`): the
+  "Provenance marks" box with the claims badge under the abstract, and a
+  status-coloured underline on every result value. The Results write each
+  number as `\clewval{<id>}` (was `\vclaim{<id>}`); the values are the same
+  registered claims.
+
+### Changed (live-paper bundle)
+- `make live-paper-build` writes the bundle with `clew export-live-paper`:
+  besides the PDF, claims, evidence report and figures, it now carries the
+  writer's `pdf-anchors.json` (where each claim and figure is printed, so the
+  reader boxes them) and `citation-verification.json` (each citation's
+  verdict). `scripts/live_paper/place_figures.sh` is gone; clew places the
+  figure claims' figures.
+- `make live-paper` serves the bundle with the standalone Live Paper viewer
+  (`scitex-live-paper serve`), the same reader SciTeX Hub shows. The static
+  site stays in `data/live_paper/site/`.
+- Floors: scitex-clew 0.46.0, scitex-writer 2.51.5, scitex-live-paper[server]
+  0.5.14.
+
 ### Fixed (live-paper bundle)
 - Every figure is now a figure claim. `make claims` registers one claim per
   `\label{fig:<name>}` caption, sourced from the file the caption's media

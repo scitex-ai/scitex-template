@@ -1,69 +1,75 @@
 #!/usr/bin/env python3
-"""The research template's live-paper bundle ships exactly its figure claims.
+"""The research template's live paper: one bundle, written by clew, with marks.
 
 scitex-live-paper opens a figure claim by its ``figure_id`` in the bundle's
-``figz/<figure_id>.<ext>``. The template fills figz/ from the figure claims
-(``scripts/live_paper/place_figures.sh``), so every figz/ file has a matching
-figure claim and no figure file is named by hand in ``live-paper-build``.
-Runs in this repo's CI with the standard library only. Real files, no mocks.
+``figz/<figure_id>.<ext>``, boxes a claim through the bundle's
+``pdf-anchors.json`` and shows citation verdicts from
+``citation-verification.json``. ``clew export-live-paper`` writes all of them
+from the figure claims and the writer's sidecars of the compiled PDF, so
+``live-paper-build`` names no figure file by hand and copies no member itself.
+The showcase manuscript writes its numbers as ``\\clewval{<id>}`` with
+provenance marks on. Runs in this repo's CI with the standard library only.
 """
 
 from __future__ import annotations
 
-import json
-import subprocess
-import sys
+import re
 from pathlib import Path
 
 RESEARCH = Path(__file__).resolve().parents[2] / "templates" / "research"
-PLACE = RESEARCH / "scripts" / "live_paper" / "place_figures.sh"
 
 
-def _bundle(tmp_path):
-    """A bundle whose claims.json has one value claim and two figure claims."""
-    claims = [{"claim_id": "n", "claim_type": "value"}]
-    for figure_id, name in (("01_overview", "a.png"), ("02_roc", "b.svg")):
-        figure = tmp_path / name
-        figure.write_bytes(name.encode())
-        claims.append(
-            {
-                "claim_id": figure_id,
-                "claim_type": "figure",
-                "figure_id": figure_id,
-                "figure_path": str(figure),
-            }
-        )
-    bundle = tmp_path / "bundle"
-    bundle.mkdir()
-    (bundle / "claims.json").write_text(json.dumps({"claims": claims}))
-    return bundle
+def _recipe(target: str) -> str:
+    makefile = (RESEARCH / "Makefile").read_text()
+    return makefile.split(f"{target}: ", 1)[1].split("\n\n", 1)[0]
 
 
-def test_every_figz_file_has_a_matching_figure_claim(tmp_path):
+def test_live_paper_build_writes_the_bundle_with_clew():
     # Arrange
-    bundle = _bundle(tmp_path)
-    subprocess.run(
-        ["bash", str(PLACE), str(bundle)],
-        env={"PATH": "/usr/bin:/bin", "PYTHON": sys.executable},
-        check=True,
-        capture_output=True,
-    )
-    claims = json.loads((bundle / "claims.json").read_text())["claims"]
-    figure_ids = {c["figure_id"] for c in claims if c["claim_type"] == "figure"}
+    recipe = _recipe("live-paper-build")
     # Act
-    stems = {p.stem for p in (bundle / "figz").iterdir()}
+    exports = "$(CLEW) export-live-paper" in recipe and "--out $(BUNDLE)" in recipe
     # Assert
-    assert stems == figure_ids
+    assert exports
 
 
 def test_live_paper_build_names_no_figure_file_by_hand():
     # Arrange
-    makefile = (RESEARCH / "Makefile").read_text()
-    recipe = makefile.split("live-paper-build: paper", 1)[1].split("\n\n", 1)[0]
+    recipe = _recipe("live-paper-build")
     # Act
     named = {w for w in recipe.split() if w.endswith((".png", ".svg", ".jpg"))}
     # Assert
     assert named == set()
+
+
+def test_live_paper_serves_the_bundle_in_the_standalone_viewer():
+    # Arrange
+    recipe = _recipe("live-paper")
+    # Act
+    serves = "$(LIVE_PAPER) serve $(BUNDLE)" in recipe
+    # Assert
+    assert serves
+
+
+def test_showcase_results_are_provenance_marked_values():
+    # Arrange
+    results = (
+        RESEARCH / ".scitex/writer/01_manuscript/contents/results.tex"
+    ).read_text()
+    # Act
+    marked = re.findall(r"\\clewval\{([^{}]+)\}", results)
+    legacy = re.findall(r"\\vclaim\{([^{}]+)\}", results)
+    # Assert
+    assert (len(marked) >= 6, legacy) == (True, [])
+
+
+def test_showcase_compiles_with_provenance_marks_on():
+    # Arrange
+    config = (RESEARCH / ".scitex/writer/config.yaml").read_text()
+    # Act
+    on = re.search(r"^clew_presentation:\s*on\s*$", config, re.MULTILINE)
+    # Assert
+    assert on
 
 
 # EOF
