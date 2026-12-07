@@ -6,6 +6,15 @@ All notable changes to `scitex-template` are documented here. Format follows
 
 ## [Unreleased]
 
+## [0.7.10] – 2026-12-07
+
+### Added
+- `templates/research`: the MNIST showcase manuscript shows provenance
+  marks (the "Provenance marks" box, the claims badge and coloured
+  `\clewval` values), and its Live Paper bundle comes from
+  `clew export-live-paper` with claim positions and citation verdicts;
+  `make live-paper` opens it in the standalone viewer.
+
 ## [0.7.9] – 2026-12-07
 
 ### Added
