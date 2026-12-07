@@ -160,7 +160,7 @@ live-paper: live-paper-build
 	@echo "     shows its state, stated vs source value, file and JSON pointer, and"
 	@echo "     its minimal graph: claim <- metrics.json <- training run <- arrays"
 	@echo "     <- the MNIST file scitex-dataset fetched (sha256-pinned source)."
-	@echo "     Figure 1 is framed too: its claim leads to the run that drew it."
+	@echo "     Figure 1 has a bar on its left: its claim leads to the run that drew it."
 	@echo "  3. '10,000 images of the official test set' in the Results is NOT boxed:"
 	@echo "     it was typed by hand and not registered, so the live paper says nothing about it."
 	@echo "  4. Then run 'make demo-fault' and open data/live_paper/site-fault/paper.html:"
