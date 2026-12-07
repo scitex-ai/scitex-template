@@ -1,0 +1,7 @@
+# scitex-writer workspace settings for the showcase manuscript.
+#
+# Provenance marks: the "Provenance marks" box at the top of the paper, the
+# claims badge, and a coloured wavy underline on every \clewval{<id>} value
+# (green verified, amber suspect, red failed, purple exception; hover shows
+# the source file). Clew supplies the data and the wording at every compile.
+clew_presentation: on

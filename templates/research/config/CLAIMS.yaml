@@ -1,6 +1,7 @@
 # Manuscript claims. Each entry is registered by
 # scripts/mnist/05_register_claims.py through scitex-writer into the
-# scitex-clew store, and written in the manuscript as \vclaim{<ID>}.
+# scitex-clew store, and written in the manuscript as \clewval{<ID>} (the value with its provenance
+# mark: a coloured underline showing whether it still matches its source).
 #
 #   SOURCE  key of CONFIG.PATH.RESULTS / CONFIG.PATH.MNIST (the file the value
 #           is read from; it must have been written by a recorded run)

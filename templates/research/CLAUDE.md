@@ -10,7 +10,7 @@ automated data management, and manuscript writing.
 - Parameters in `config/*.yaml` (read via `CONFIG`), paths in `config/PATH.yaml`; no numbers in scripts (STX-S008)
 - Scripts go in `scripts/<topic>/` as `NN_<verb>_<object>.py` in execution order
 - Outputs land in `<script>_out/` and are linked into `data/`
-- Every number reported in the manuscript is a registered claim (`config/CLAIMS.yaml` + `\vclaim{id}`)
+- Every number reported in the manuscript is a registered claim (`config/CLAIMS.yaml` + `\clewval{id}`)
 - `make verify` (`clew verify --strict`) must pass before a result is called done
 - The MNIST showcase (`make all`, `make live-paper`) is the worked example; see README.md
 

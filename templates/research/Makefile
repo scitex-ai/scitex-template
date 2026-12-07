@@ -131,39 +131,41 @@ paper: claims
 #    `clew verify` runs first so claims.json carries each claim's checked
 #    status, not "registered". It is not the gate here (`make verify` is): a
 #    claim that fails must still reach the live paper, which shows why.
-#    Figures come from the figure claims: figz/<figure_id>.<ext>.
+#    `clew export-live-paper` writes the whole bundle: the PDF, claims.json,
+#    the evidence report, figz/<figure_id>.<ext> from the figure claims, and
+#    writer's sidecars of that PDF (pdf-anchors.json: where each claim and
+#    figure is printed; citation-verification.json: the citation verdicts).
+#    The same bundle is what SciTeX Hub hosts (data/live_paper/bundle).
 live-paper-build: paper
-	@rm -rf $(BUNDLE) $(SITE)
-	@mkdir -p $(BUNDLE)/figz
-	cp -f $(WORKSPACE)/01_manuscript/manuscript.pdf $(BUNDLE)/manuscript.pdf
+	@rm -rf $(SITE)
 	@$(CLEW) verify >/dev/null || echo "note: not every claim verifies; the live paper shows which (make verify for details)"
-	$(CLEW) export-claims --path $(BUNDLE)/claims.json --no-read-only
-	PYTHON=$(PYTHON) bash "$(CURDIR)/scripts/live_paper/place_figures.sh" $(BUNDLE)
-	$(CLEW) export-evidence --out $(BUNDLE)/evidence-report.json
+	$(CLEW) export-live-paper --manuscript $(WORKSPACE)/01_manuscript/manuscript.pdf --out $(BUNDLE)
 	$(LIVE_PAPER) validate $(BUNDLE)
 	$(LIVE_PAPER) render $(BUNDLE) --out $(SITE) \
 		--evidence-report $(BUNDLE)/evidence-report.json \
 		--title "MNIST showcase" --project-label "$$(basename "$$PWD")"
-	@echo "live paper: $(SITE)/index.html"
+	@echo "live paper bundle: $(BUNDLE)   (static copy: $(SITE)/index.html)"
 
+# The standalone Live Paper viewer: the same reader SciTeX Hub mounts.
 live-paper: live-paper-build
 	@echo ""
-	@echo "Guided tour of the live paper:"
-	@echo "  1. Open http://$(LP_HOST):$(LP_PORT)/paper.html -- the manuscript with every"
-	@echo "     registered claim highlighted. The claims navigator lists the claims"
-	@echo "     that need inspection first (after a fresh 'make all': none)."
-	@echo "  2. Click a highlighted claim (e.g. the SVM accuracy): the evidence panel"
+	@echo "Guided tour of the live paper (http://$(LP_HOST):$(LP_PORT)/):"
+	@echo "  1. The manuscript, with every registered claim boxed by its state and"
+	@echo "     the PDF's own 'Provenance marks' box under the abstract. The claim"
+	@echo "     summary counts the claims per state; after a fresh 'make all' all"
+	@echo "     are verified."
+	@echo "  2. Click a boxed value (e.g. the SVM accuracy): the evidence panel"
 	@echo "     shows its state, stated vs source value, file and JSON pointer, and"
 	@echo "     its minimal graph: claim <- metrics.json <- training run <- arrays"
 	@echo "     <- the MNIST file scitex-dataset fetched (sha256-pinned source)."
-	@echo "     Deep link: http://$(LP_HOST):$(LP_PORT)/paper.html#claim-svc_accuracy"
-	@echo "  3. '10,000 images of the official test set' in the Results is NOT highlighted:"
+	@echo "     Figure 1 is framed too: its claim leads to the run that drew it."
+	@echo "  3. '10,000 images of the official test set' in the Results is NOT boxed:"
 	@echo "     it was typed by hand and not registered, so the live paper says nothing about it."
 	@echo "  4. Then run 'make demo-fault' and open data/live_paper/site-fault/paper.html:"
 	@echo "     the changed claims move to the top, and their graph marks where the"
 	@echo "     evidence broke (the CHANGED metrics.json)."
 	@echo ""
-	cd $(SITE) && $(PYTHON) -m http.server $(LP_PORT) --bind $(LP_HOST)
+	$(LIVE_PAPER) serve $(BUNDLE) --host $(LP_HOST) --port $(LP_PORT)
 
 # ============================================
 # Verification
