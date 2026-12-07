@@ -6,6 +6,19 @@ All notable changes to `scitex-template` are documented here. Format follows
 
 ## [Unreleased]
 
+## [0.7.11] – 2026-12-07
+
+### Added
+- `templates/research`: the MNIST showcase registers a claim of every kind
+  the Live Paper lists: values, a key sentence (numbers filled from data),
+  McNemar's test as a chi-square statistic, Table 1 (every cell a claim
+  located in a session-written CSV) and Figure 1. Needs scitex-writer 2.51.7.
+
+### Fixed
+- `templates/research`: Figure 1 is composed in figrecipe's mm-tiled mode
+  (figrecipe 0.47.9); the panel labels no longer cover tick labels, panel B
+  keeps its colour bar, and the recall legend covers no marker.
+
 ## [0.7.10] – 2026-12-07
 
 ### Added

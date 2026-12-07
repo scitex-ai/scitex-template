@@ -3,14 +3,15 @@
 
 Both classifiers were trained on the same \clewval{n_train} training images
 and evaluated on all 10,000 images of the official test set
-(Figure~\ref{fig:01_mnist_overview}).
+(Figure~\ref{fig:01_mnist_overview}, Table~\ref{tab:01_classifier_metrics}).
 Logistic regression reached a test accuracy of \clewval{logreg_accuracy},
 and the RBF support-vector machine reached \clewval{svc_accuracy}.
+\clewval{svc_more_accurate}
 
 The two classifiers disagreed in correctness on a minority of test images:
 \clewval{only_svc_correct} images were classified correctly only by the
 support-vector machine, and \clewval{only_logreg_correct} only by logistic
 regression. McNemar's test on these paired outcomes rejected equal error
-rates ($\chi^2 = $~\clewval{mcnemar_chi2}, $p < 0.001$).
+rates (\clewval{mcnemar_test}).
 
 %%%% EOF

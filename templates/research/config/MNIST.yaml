@@ -16,10 +16,12 @@ PIXEL_SCALE: 255          # uint8 pixels -> [0, 1]
 CLASSIFIERS:
   LOGREG:
     NAME: LogisticRegression
+    LABEL: Logistic regression   # how the results table names it
     PARAMS:
       max_iter: 1000
   SVC:
     NAME: SVC
+    LABEL: RBF-SVM
     PARAMS:
       kernel: rbf
       C: 10.0

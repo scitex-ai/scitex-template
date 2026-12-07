@@ -27,7 +27,7 @@ scitex-stats>=1.0.0
 scikit-learn>=1.3
 numpy>=1.24
 # Figures
-figrecipe>=0.44.7
+figrecipe>=0.47.9
 # Notebook variant of one step
 scitex-notebook>=0.1.4
 nbconvert>=7
@@ -37,9 +37,11 @@ ipykernel>=6
 #         (clew export-tex) and the Live Paper bundle (clew export-live-paper)
 scitex-clew>=0.46.0
 # Manuscript and live paper
+# 2.51.7: sentence claims and chi-square statistics; "1 figure" in the
+#         word-count line; the claim underline stays under the claim
 # 2.51.5: \clewval values are boxed in the live paper (PDF anchors); one
 #         figure claim per figure; provenance marks (clew_presentation)
-scitex-writer>=2.51.5
+scitex-writer>=2.51.7
 # 0.5.14: claim summary counts per Key state
 scitex-live-paper[server]>=0.5.14
 # Quality gate (`make lint`)
