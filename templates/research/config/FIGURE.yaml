@@ -21,7 +21,8 @@ CONF_MAT:                 # row fractions, fixed 0-1 colour scale
 RECALL:
   W_MM: 45
   H_MM: 40
-  Y_MIN: 0.8              # lower y-limit of the per-class recall panel
+  Y_MIN: 0.7              # lower y-limit: leaves a band below the lowest recall
+  LEGEND_LOC: lower left  # the legend sits in that band, clear of every marker
   CAPTION: Per-class recall of logistic regression and the RBF-SVM.
 
 COMPOSE:

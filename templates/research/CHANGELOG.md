@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Figure 1)
+- Figure 1 is composed in figrecipe's tiled (mm) mode, so every panel keeps
+  its rendered millimetre size; with figrecipe 0.47.9 the A-C labels sit
+  outside the tick labels and titles (the C label covered "1.00") and panel
+  B keeps its colour bar.
+
 ### Added (every claim kind)
 - The showcase registers a claim of every kind the live paper lists:
   values, a key sentence (`SENTENCES` in `config/CLAIMS.yaml`; its numbers
