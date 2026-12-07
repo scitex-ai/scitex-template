@@ -108,6 +108,11 @@ def table_caption(caption_dir, name):
     )
 
 
+def written_cell(raw, digits):
+    """A table cell's value claim, printed with all *digits* (0.8960, not 0.896)."""
+    return {"value": stated_value(raw, digits), "template": f"{{value:.{digits}f}}"}
+
+
 def cell_id(table_id, row_key, column):
     """The claim id of one table cell."""
     return f"{table_id}_{row_key}_{column}"
@@ -118,7 +123,9 @@ def located_numbers(document, numbers):
     values, keys = {}, {}
     for number in numbers:
         name, pointer = number["NAME"], number["POINTER"]
-        values[name] = stated_value(resolve_pointer(document, pointer), number["DIGITS"])
+        values[name] = stated_value(
+            resolve_pointer(document, pointer), number["DIGITS"]
+        )
         keys[name] = {"pointer": pointer}
     return values, keys
 
@@ -176,7 +183,9 @@ def add_claim(workspace, claim_id, claim_type, value, logger, **kwargs):
     """``scitex_writer.claim.add`` that fails loudly."""
     result = sw.claim.add(workspace, claim_id, claim_type, value, **kwargs)
     if not result.get("success"):
-        raise RuntimeError(f"{claim_type} claim {claim_id!r} was not registered: {result}")
+        raise RuntimeError(
+            f"{claim_type} claim {claim_id!r} was not registered: {result}"
+        )
     logger.success(f"{claim_type} claim {claim_id}  <- {kwargs.get('output_file')}")
     return result
 
@@ -235,7 +244,7 @@ def register_tables(workspace, CONFIG, logger):
                     workspace,
                     cell_id(entry["ID"], row[entry["ROW_KEY"]], column["COLUMN"]),
                     "value",
-                    {"value": stated_value(row[column["COLUMN"]], column["DIGITS"])},
+                    written_cell(row[column["COLUMN"]], column["DIGITS"]),
                     logger,
                     context=f"{entry['CONTEXT']}: {row[entry['ROW_LABEL']]}, "
                     f"{column['HEADER']}",
