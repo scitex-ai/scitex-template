@@ -28,6 +28,7 @@ RESULTS:
   CONF_MAT_SVC: f"./data/results/conf_mat_svc.csv"
   PER_CLASS_RECALL: f"./data/results/per_class_recall.csv"
   MCNEMAR: f"./data/results/mcnemar.json"
+  CLASSIFIER_TABLE: f"./data/results/classifier_metrics.csv"  # one row per classifier
 
 FIGURES:
   PANEL_DIGITS: f"./data/figures/panel_a_digits.png"
@@ -45,6 +46,9 @@ PAPER:
   PDF: f"./.scitex/writer/01_manuscript/manuscript.pdf"
   # Figure captions (<name>.tex with \label{fig:<name>}) and their media links
   FIGURE_CAPTIONS: f"./.scitex/writer/01_manuscript/contents/figures/caption_and_media"
+  # Table captions (<name>.tex with \label{tab:<name>}) and the <name>.csv
+  # writer typesets beside each; 05_register_claims writes that CSV.
+  TABLE_CAPTIONS: f"./.scitex/writer/01_manuscript/contents/tables/caption_and_media"
 
 LIVE_PAPER:
   BUNDLE: f"./data/live_paper/bundle"

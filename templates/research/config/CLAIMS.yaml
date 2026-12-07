@@ -1,7 +1,9 @@
-# Manuscript claims. Each entry is registered by
-# scripts/mnist/05_register_claims.py through scitex-writer into the
-# scitex-clew store, and written in the manuscript as \clewval{<ID>} (the value with its provenance
-# mark: a coloured underline showing whether it still matches its source).
+# Manuscript claims, one section per kind a reader sees in the live paper:
+# sentences, values, statistics, tables (figures are found from their
+# captions). scripts/mnist/05_register_claims.py registers every entry
+# through scitex-writer into the scitex-clew store; the manuscript writes each
+# as \clewval{<ID>} (the claim with its provenance mark: a coloured underline
+# showing whether it still matches its source).
 #
 #   SOURCE  key of CONFIG.PATH.RESULTS / CONFIG.PATH.MNIST (the file the value
 #           is read from; it must have been written by a recorded run)
@@ -11,6 +13,8 @@
 #           tolerance); 0 = integer
 #
 # Numbers typed into the manuscript without an entry here are NOT checked.
+
+# Single numbers in the text.
 ITEMS:
   - ID: n_train
     CONTEXT: Number of training images drawn from the MNIST training set
@@ -37,8 +41,49 @@ ITEMS:
     SOURCE: RESULTS.MCNEMAR
     POINTER: /only_logreg_correct
     DIGITS: 0
-  - ID: mcnemar_chi2
-    CONTEXT: McNemar chi-square statistic (continuity-corrected), LogReg vs SVM
+
+# Key sentences: the wording is the author's, every number in it is filled
+# from its source and checked. TEMPLATE uses Python format fields named by
+# NUMBERS; all NUMBERS come from one SOURCE.
+SENTENCES:
+  - ID: svc_more_accurate
+    CONTEXT: Key finding -- the RBF-SVM is more accurate than logistic regression
+    SOURCE: RESULTS.METRICS
+    TEMPLATE: >-
+      The support-vector machine classified more test images correctly than
+      logistic regression ({svc:.4f} vs {logreg:.4f} accuracy).
+    NUMBERS:
+      - {NAME: svc, POINTER: /SVC/accuracy, DIGITS: 4}
+      - {NAME: logreg, POINTER: /LOGREG/accuracy, DIGITS: 4}
+
+# Statistical test results, typeset by scitex-writer from their fields
+# (chi2 + df -> chi^2(df) = x). FIELDS are located in SOURCE and checked;
+# the p-value is shown as reported by the test (P_POINTER) but, being below
+# the display floor (p < 0.001), is not compared digit by digit.
+STATISTICS:
+  - ID: mcnemar_test
+    CONTEXT: McNemar's test (continuity-corrected), logistic regression vs RBF-SVM
     SOURCE: RESULTS.MCNEMAR
-    POINTER: /statistic
-    DIGITS: 1
+    FIELDS:
+      - {NAME: chi2, POINTER: /statistic, DIGITS: 2}
+      - {NAME: df, POINTER: /df, DIGITS: 0}
+    P_POINTER: /pvalue
+
+# Results tables: a table claim (\label{tab:<ID>}, its caption in
+# PATH.PAPER.TABLE_CAPTIONS/<ID>.tex) whose every cell is a claim located in
+# the SOURCE CSV by row (ROW_KEY = row) and column; cell id =
+# <ID>_<row key>_<column>. The script writes the <ID>.csv writer typesets:
+# ROW_LABEL as the first column (under ROW_HEADER), then \clewval{<cell id>}
+# in each cell.
+TABLES:
+  - ID: 01_classifier_metrics
+    CONTEXT: Test-set metrics of both classifiers
+    SOURCE: RESULTS.CLASSIFIER_TABLE
+    ROW_KEY: key
+    ROW_LABEL: classifier
+    ROW_HEADER: Classifier
+    COLUMNS:
+      - {COLUMN: accuracy, HEADER: Accuracy, DIGITS: 4}
+      - {COLUMN: balanced_accuracy, HEADER: Balanced accuracy, DIGITS: 4}
+      - {COLUMN: mcc, HEADER: MCC, DIGITS: 4}
+      - {COLUMN: n_errors, HEADER: Errors, DIGITS: 0}

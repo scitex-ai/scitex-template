@@ -106,3 +106,72 @@ def test_figure_source_refuses_a_file_not_named_after_its_label(claims, tmp_path
     assert isinstance(
         error, ValueError
     ) and "save the figure as 01_overview.png" in str(error)
+
+
+TABLE_CAPTION = r"""\caption{\textbf{Metrics.}}
+\label{tab:01_metrics}
+"""
+
+TABLE_ENTRY = {
+    "ID": "01_metrics",
+    "ROW_KEY": "key",
+    "ROW_LABEL": "classifier",
+    "ROW_HEADER": "Classifier",
+    "COLUMNS": [
+        {"COLUMN": "accuracy", "HEADER": "Accuracy", "DIGITS": 4},
+        {"COLUMN": "n_errors", "HEADER": "Errors", "DIGITS": 0},
+    ],
+}
+
+
+def test_table_caption_finds_the_label_line(claims, tmp_path):
+    # Arrange
+    captions = tmp_path / "tables"
+    captions.mkdir()
+    (captions / "01_metrics.tex").write_text(TABLE_CAPTION, encoding="utf-8")
+    # Act
+    found = claims.table_caption(captions, "01_metrics")
+    # Assert
+    assert found == (captions / "01_metrics.tex", 2)
+
+
+def test_table_caption_without_a_label_fails_loudly(claims, tmp_path):
+    # Arrange
+    captions = tmp_path / "tables"
+    captions.mkdir()
+    # Act
+    error = raised(lambda: claims.table_caption(captions, "01_metrics"))
+    # Assert
+    assert isinstance(error, FileNotFoundError) and "tab:01_metrics" in str(error)
+
+
+def test_table_rows_put_a_claim_in_every_cell(claims):
+    # Arrange
+    pd = pytest.importorskip("pandas")
+    table = pd.DataFrame(
+        [{"key": "SVC", "classifier": "RBF-SVM", "accuracy": 0.96, "n_errors": 388}]
+    )
+    # Act
+    header, rows = claims.table_rows(table, TABLE_ENTRY)
+    # Assert
+    assert (header, rows) == (
+        ["Classifier", "Accuracy", "Errors"],
+        [["RBF-SVM", r"\clewval{01_metrics_SVC_accuracy}",
+          r"\clewval{01_metrics_SVC_n_errors}"]],
+    )  # fmt: skip
+
+
+def test_located_numbers_round_and_point_into_the_source(claims):
+    # Arrange
+    doc = {"SVC": {"accuracy": 0.961234}, "LOGREG": {"accuracy": 0.897311}}
+    numbers = [
+        {"NAME": "svc", "POINTER": "/SVC/accuracy", "DIGITS": 4},
+        {"NAME": "logreg", "POINTER": "/LOGREG/accuracy", "DIGITS": 4},
+    ]
+    # Act
+    located = claims.located_numbers(doc, numbers)
+    # Assert
+    assert located == (
+        {"svc": 0.9612, "logreg": 0.8973},
+        {"svc": {"pointer": "/SVC/accuracy"}, "logreg": {"pointer": "/LOGREG/accuracy"}},
+    )

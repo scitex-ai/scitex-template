@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (every claim kind)
+- The showcase registers a claim of every kind the live paper lists:
+  values, a key sentence (`SENTENCES` in `config/CLAIMS.yaml`; its numbers
+  are filled from `metrics.json` and checked), a statistic (McNemar's test
+  as `chi2`/`df`/`p`, typeset by scitex-writer), a results table (Table 1,
+  `TABLES`: every cell is a claim located in
+  `data/results/classifier_metrics.csv`, which `02_train_classifiers.py`
+  now writes) and the figure. `05_register_claims.py` writes the table's
+  CSV for scitex-writer, with `\clewval{<cell id>}` in each cell.
+- The bare `mcnemar_chi2` value claim became the `mcnemar_test` statistic.
+
 ### Added (provenance marks)
 - The showcase manuscript compiles with provenance marks
   (`clew_presentation: on` in `.scitex/writer/config.yaml`): the
