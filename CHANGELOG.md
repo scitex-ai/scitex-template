@@ -7,6 +7,11 @@ All notable changes to `scitex-template` are documented here. Format follows
 ## [Unreleased]
 
 ### Added
+- `templates/research`: the MNIST showcase manuscript shows provenance
+  marks (the "Provenance marks" box, the claims badge and coloured
+  `\clewval` values), and its Live Paper bundle comes from
+  `clew export-live-paper` with claim positions and citation verdicts;
+  `make live-paper` opens it in the standalone viewer.
 - `scitex-template clone <id> <dir> --into-existing` (Python:
   `align_template_from_cache`, returns `AlignResult`): add a template's
   missing files to an existing repository. Never overwrites, deletes, or

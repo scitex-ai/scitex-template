@@ -154,6 +154,8 @@ container/research/
 # The manuscript TEXT is committed; the writer engine that `make paper-init`
 # (or the SciTeX Hub) installs around it is not, and neither are build outputs.
 /.scitex/writer/*
+# The workspace settings (clew_presentation: provenance marks on)
+!/.scitex/writer/config.yaml
 !/.scitex/writer/00_shared/
 /.scitex/writer/00_shared/*
 !/.scitex/writer/00_shared/title.tex

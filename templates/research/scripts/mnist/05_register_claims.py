@@ -9,7 +9,7 @@ recorded too), rounds it to the precision the text shows, and registers it
 with scitex-writer, which stores it in the scitex-clew claim store together
 with:
 
-  * the manuscript location: the \\vclaim{<ID>} call site in the paper,
+  * the manuscript location: the \\clewval{<ID>} call site in the paper,
   * the source file and a JSON-pointer locator, so `clew verify` re-reads
     the value and compares it with what the text states.
 
@@ -21,7 +21,7 @@ recorded run saved under the same <name>. scitex-clew exports that name as
 the claim's figure_id, so a reader matches \\ref{fig:<name>}, the figure
 file and the claim by one name.
 
-Nothing is typed here: if a source file is missing, a \\vclaim is not in
+Nothing is typed here: if a source file is missing, a \\clewval is not in
 the manuscript, or a figure file is not named after its label, registration
 fails loudly.
 """
@@ -163,7 +163,7 @@ def main(
 
     rendered = sw.claim.render(workspace)
     if not rendered.get("success"):
-        raise RuntimeError(f"rendering \\vclaim values failed: {rendered}")
+        raise RuntimeError(f"rendering the claim values failed: {rendered}")
     return 0
 
 

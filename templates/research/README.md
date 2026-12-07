@@ -31,8 +31,9 @@ make live-paper                                 # serve it, with a guided tour
 mirror, checked against its published SHA-256) and the writer workspace.
 The manuscript build also needs a working `yq` on `PATH`, Apptainer for
 the LaTeX container, and the Writer tools `latexdiff` and GNU `parallel`.
-Install those system tools before running the showcase. Writer 2.44.1
-and Clew 0.35.0 or later provide the claim-store integration used here.
+Install those system tools before running the showcase. The floors in
+`requirements.txt` (Writer, Clew, Live Paper) are the releases the
+provenance marks and the live paper boxes need.
 Before `make all`, set `SCITEX_STORE_DSN` to a project database provisioned
 for you by the deployment (see “Provenance store” below). Record the resolved
 package versions when retaining a run; the requirements specify minimum
@@ -40,14 +41,18 @@ versions, not an environment lock.
 
 ## The live paper
 
-`make live-paper` builds the paper, renders it with
-[scitex-live-paper](https://github.com/ywatanabe1989/scitex-live-paper)
-using the evidence that scitex-clew exports, and serves it on
-http://127.0.0.1:8765/. Guided tour:
+`make live-paper` builds the paper, writes its Live Paper bundle
+(`clew export-live-paper` → `data/live_paper/bundle/`) and opens it in the
+standalone viewer of
+[scitex-live-paper](https://github.com/ywatanabe1989/scitex-live-paper) on
+http://127.0.0.1:8765/ — the same reader SciTeX Hub shows for a project that
+holds this bundle. To open a bundle yourself:
+`scitex-live-paper serve data/live_paper/bundle`. Guided tour:
 
-1. **Open `paper.html`**: the manuscript with every registered claim
-   highlighted by its state. The claims navigator lists the claims that need
-   inspection first; after a fresh `make all` there are none.
+1. **Open http://127.0.0.1:8765/**: the manuscript with every registered
+   claim boxed by its state, the PDF's own "Provenance marks" box under the
+   abstract, and the claim summary (claims per state). After a fresh
+   `make all` all of them are verified.
 2. **Click a highlighted claim**, e.g. the SVM accuracy: the evidence panel
    shows its state, the stated vs the source value, the source file and the
    JSON pointer it was read from.
@@ -55,7 +60,7 @@ http://127.0.0.1:8765/. Guided tour:
    `data/results/metrics.json` <- the training run <- the arrays <- the MNIST
    file scitex-dataset fetched (pinned as a trusted source by
    `make register-source`). Every claim has a deep link,
-   `paper.html#claim-<id>`.
+   `#claim-<id>`.
 4. **Look for what is not highlighted.** "all 10,000 images of the official
    test set" in the Results was typed by hand and not registered, so it gets
    no verdict: the live paper assesses only registered claims.
@@ -70,8 +75,19 @@ http://127.0.0.1:8765/. Guided tour:
 Only registered claims are assessed. A number typed into the text, a
 sentence such as "the SVM outperformed logistic regression", or the
 `p < 0.001` next to a registered chi-square is not checked. Registering a
-number (an entry in `config/CLAIMS.yaml` and `\vclaim{<id>}` in the text)
+number (an entry in `config/CLAIMS.yaml` and `\clewval{<id>}` in the text)
 is what makes it checkable.
+
+### Provenance marks in the PDF
+
+The manuscript compiles with provenance marks on (`clew_presentation: on`
+in `.scitex/writer/config.yaml`): a "Provenance marks" box under the
+abstract with a badge ("Clew Verified", or "N claims, M unverified"), and a
+coloured wavy underline on every `\clewval{<id>}` value: green verified,
+amber suspect, red failed, purple exception. Hovering a value shows its
+status and source file. scitex-clew re-verifies every claim at each compile
+and supplies the colours and the wording; the same claims are the ones the
+live paper boxes. Set `clew_presentation: off` to compile without them.
 
 ## Steps
 
@@ -86,7 +102,8 @@ is what makes it checkable.
 | `notebook` | The same contract in a notebook, executed and verified | scitex-notebook |
 | `claims` | Register every number of `config/CLAIMS.yaml` with its locator | scitex-writer -> scitex-clew |
 | `paper` | Compile the manuscript (`.scitex/writer/`, alias `manuscript/`) to PDF | scitex-writer |
-| `live-paper-build` | Bundle + clew evidence report + static site in `data/live_paper/site/` | scitex-live-paper |
+| `live-paper-build` | Bundle (`clew export-live-paper`: PDF, claims, evidence, figures, claim positions, citation verdicts) + static site in `data/live_paper/site/` | scitex-clew, scitex-live-paper |
+| `live-paper` | Serve the bundle in the standalone Live Paper viewer (the reader SciTeX Hub shows) | scitex-live-paper |
 | `verify` | `clew verify --strict`, then `clew slice <claim>` for each claim | scitex-clew |
 | `lint` | SciTeX lint rules (research project) + ruff | scitex-dev |
 | `test` | The project's tests | pytest |
@@ -149,7 +166,7 @@ Keep the layout and the conventions, replace the example:
 1. `make clean-outputs`, then add `scripts/<topic>/NN_<verb>_<object>.py`.
 2. Put parameters in `config/<TOPIC>.yaml` and paths in `config/PATH.yaml`.
 3. Declare the numbers you report in `config/CLAIMS.yaml` and write them as
-   `\vclaim{<id>}` in `manuscript/`.
+   `\clewval{<id>}` in `manuscript/`.
 4. `make verify` before you call a result done.
 
 ## License
