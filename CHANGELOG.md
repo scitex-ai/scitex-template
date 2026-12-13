@@ -7,6 +7,14 @@ All notable changes to `scitex-template` are documented here. Format follows
 ## [Unreleased]
 
 ### Added
+- `templates/research`: the MNIST showcase manuscript is a complete short
+  paper (Introduction, Methods, Results, Discussion, 18 references with
+  DOIs) with a claim of every kind: values, a statistic with its effect
+  size (McNemar's test and odds ratio), a table, a figure, sentence claims
+  (`\sclaim` conclusions resting on the claims and references they name)
+  and citation claims (every reference checked against the record its DOI
+  resolves to). No number in the text is typed. Floors: scitex-writer
+  2.52.2, scitex-clew 0.56.1, scitex-live-paper 0.5.40, scitex-stats 1.2.0.
 - `templates/research`: the MNIST showcase manuscript shows provenance
   marks (the "Provenance marks" box, the claims badge and coloured
   `\clewval` values), and its Live Paper bundle comes from

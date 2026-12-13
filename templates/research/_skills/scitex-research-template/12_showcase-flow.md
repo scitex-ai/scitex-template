@@ -27,11 +27,29 @@ The example project runs the SciTeX ecosystem end to end. Each step is one
   so clew records inputs, outputs and their SHA-256 without explicit calls.
 - Every parameter is in `config/*.yaml` (scitex-dev STX-S008); every path is
   in `config/PATH.yaml`.
-- No number in the Results is typed: it is `\clewval{<id>}`, registered from
-  `config/CLAIMS.yaml` with a JSON-pointer locator into the file a recorded
-  run wrote. `clew verify --strict` re-reads and compares each value.
-- Numbers typed by hand (the dataset sizes in the Methods) are deliberately
-  left unregistered; the live paper gives them no verdict.
+- No number in the manuscript is typed: it is `\clewval{<id>}`, registered
+  from `config/CLAIMS.yaml` with a JSON-pointer locator into the file a
+  recorded run wrote. `clew verify --strict` re-reads and compares each value.
+  A number that is not a result (a value quoted from the literature, a
+  licence version) is wrapped in `\noclaim{}`.
+- The paper has a claim of every kind: value, statistic (with its effect
+  size), table, figure, sentence and citation. Conclusions are
+  `\sclaim{<id>}{<supports>}{<sentence>}` resting on claim ids, `cite:<key>`
+  and `file:<path>`; every `\cite` key is a citation claim checked against
+  the record its DOI resolves to. Definitions, hypotheses and speculation
+  stay plain prose.
+
+## Adding a sentence claim
+
+Write `\sclaim{<id>}{<claim ids, cite:<key>, file:<path>>}{<sentence>}` in
+the manuscript. scitex-writer registers it at the next compile, with every
+`\clewval` and `\cite` inside the sentence added to its supports; it fails
+(`SUPPORT_FAILED`) when anything it rests on fails.
+
+## Adding a reference
+
+Add the title, year and DOI to `config/references_seed.bib`, run
+`make refs` (online: scitex-scholar fills the rest) and cite the key.
 
 ## Adding a claim
 

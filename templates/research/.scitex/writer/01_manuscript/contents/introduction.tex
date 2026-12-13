@@ -1,13 +1,37 @@
 %% -*- coding: utf-8 -*-
 \section{Introduction}
 
-This short paper is the worked example shipped with the SciTeX research
-template. It is not a contribution to digit recognition: MNIST and the two
-classifiers compared here are long established~\citep{lecun1998gradient,cortes1995support}.
-Its purpose is to show one small analysis carried from the literature,
-through data, analysis, statistics and figures, to claims that a reader
-can check: every result number in this paper is linked to the file and
-the computation that produced it, and the live paper shows which of those
+Most published results in computational science cannot be traced back to
+the code and data that produced them. In a survey of \noclaim{1,576} researchers, more
+than half reported failing to reproduce their own experiments at least once
+\citep{baker2016reproducibility}, and reviews of machine-learning papers find
+that few share enough of their data, code and experimental settings for a
+reader to repeat them \citep{gundersen2018state}. Reproducible research is
+usually framed as the release of code and data with a paper
+\citep{peng2011reproducible}; practical guides add that every result should
+be linked to the exact program, parameters and inputs that produced it
+\citep{sandve2013ten}, and that data should be findable and reusable by
+machines as well as people \citep{wilkinson2016fair}.
+
+Provenance systems record that link. They capture which inputs a
+computation read and which outputs it wrote
+\citep{freire2008provenance}, and some do so for ordinary Python scripts
+without changes to the code \citep{pimentel2017noworkflow}. What a reader of a
+manuscript needs, however, is narrower than a full execution trace: for each
+statement in the text, whether it still agrees with the file and the
+computation it came from.
+
+This short paper is the worked example that ships with the SciTeX research
+template, and it is written to show that check end to end. Its analysis is
+deliberately familiar: two long-established classifiers, logistic regression
+and a support-vector machine with a radial-basis-function kernel
+\citep{cortes1995support}, are compared on the MNIST handwritten digits
+\citep{lecun1998gradient} with a paired test suited to classifiers evaluated
+on the same test set \citep{dietterich1998approximate}. Every number, the
+statistical test, the table, the figure and the conclusions in the
+Discussion are registered claims: each is linked to the file and the
+recorded computation that produced it, or, for a conclusion, to the claims
+and references it rests on. The accompanying live paper shows which of these
 links still hold.
 
 %%%% EOF

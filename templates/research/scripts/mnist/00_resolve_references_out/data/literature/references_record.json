@@ -1,7 +1,7 @@
 {
-    "generated_at": "2026-11-19T06:10:20+00:00",
+    "generated_at": "2026-12-13T00:31:52+00:00",
     "tool": "scitex-scholar",
-    "tool_version": "1.29.2",
+    "tool_version": "1.29.8",
     "api": "scitex_scholar.pipelines.ScholarPipelineMetadataParallel",
     "seed": "./config/references_seed.bib",
     "output": "./data/literature/references.bib",
@@ -19,6 +19,360 @@
         "archiveprefix"
     ],
     "entries": [
+        {
+            "key": "baker2016reproducibility",
+            "doi": "10.1038/533452a",
+            "added": [
+                "author",
+                "journal",
+                "volume"
+            ],
+            "changed": [],
+            "sources": {
+                "citation_count.total": [
+                    "OpenAlexLocal"
+                ],
+                "citation_count.2025": [
+                    "OpenAlex"
+                ],
+                "citation_count.2024": [
+                    "OpenAlex"
+                ],
+                "citation_count.2023": [
+                    "OpenAlex"
+                ],
+                "citation_count.2022": [
+                    "OpenAlex"
+                ],
+                "citation_count.2021": [
+                    "OpenAlex"
+                ],
+                "citation_count.2020": [
+                    "OpenAlex"
+                ],
+                "citation_count.2019": [
+                    "OpenAlex"
+                ],
+                "citation_count.2018": [
+                    "OpenAlex"
+                ],
+                "citation_count.2017": [
+                    "OpenAlex"
+                ],
+                "citation_count.2016": [
+                    "OpenAlex"
+                ],
+                "citation_count.2015": [
+                    "OpenAlex"
+                ],
+                "publication.journal": [
+                    "OpenAlexLocal",
+                    "CrossRef",
+                    "PubMed"
+                ]
+            },
+            "citation_count": "4093"
+        },
+        {
+            "key": "peng2011reproducible",
+            "doi": "10.1126/science.1213847",
+            "added": [
+                "author",
+                "journal",
+                "volume"
+            ],
+            "changed": [],
+            "sources": {
+                "citation_count.total": [
+                    "OpenAlexLocal"
+                ],
+                "citation_count.2025": [
+                    "OpenAlex"
+                ],
+                "citation_count.2024": [
+                    "OpenAlex"
+                ],
+                "citation_count.2023": [
+                    "OpenAlex"
+                ],
+                "citation_count.2022": [
+                    "OpenAlex"
+                ],
+                "citation_count.2021": [
+                    "OpenAlex"
+                ],
+                "citation_count.2020": [
+                    "OpenAlex"
+                ],
+                "citation_count.2019": [
+                    "OpenAlex"
+                ],
+                "citation_count.2018": [
+                    "OpenAlex"
+                ],
+                "citation_count.2017": [
+                    "OpenAlex"
+                ],
+                "citation_count.2016": [
+                    "OpenAlex"
+                ],
+                "citation_count.2015": [
+                    "OpenAlex"
+                ],
+                "publication.journal": [
+                    "PubMed"
+                ]
+            },
+            "citation_count": "1359"
+        },
+        {
+            "key": "sandve2013ten",
+            "doi": "10.1371/journal.pcbi.1003285",
+            "added": [
+                "author",
+                "journal",
+                "volume"
+            ],
+            "changed": [],
+            "sources": {
+                "citation_count.total": [
+                    "OpenAlexLocal"
+                ],
+                "citation_count.2025": [
+                    "OpenAlex"
+                ],
+                "citation_count.2024": [
+                    "OpenAlex"
+                ],
+                "citation_count.2023": [
+                    "OpenAlex"
+                ],
+                "citation_count.2022": [
+                    "OpenAlex"
+                ],
+                "citation_count.2021": [
+                    "OpenAlex"
+                ],
+                "citation_count.2020": [
+                    "OpenAlex"
+                ],
+                "citation_count.2019": [
+                    "OpenAlex"
+                ],
+                "citation_count.2018": [
+                    "OpenAlex"
+                ],
+                "citation_count.2017": [
+                    "OpenAlex"
+                ],
+                "citation_count.2016": [
+                    "OpenAlex"
+                ],
+                "citation_count.2015": [
+                    "OpenAlex"
+                ],
+                "publication.journal": [
+                    "OpenAlexLocal"
+                ]
+            },
+            "citation_count": "759"
+        },
+        {
+            "key": "gundersen2018state",
+            "doi": "10.1609/aaai.v32i1.11503",
+            "added": [
+                "author",
+                "journal",
+                "volume"
+            ],
+            "changed": [],
+            "sources": {
+                "citation_count.total": [
+                    "OpenAlexLocal"
+                ],
+                "citation_count.2025": [
+                    "OpenAlex"
+                ],
+                "citation_count.2024": [
+                    "OpenAlex"
+                ],
+                "citation_count.2023": [
+                    "OpenAlex"
+                ],
+                "citation_count.2022": [
+                    "OpenAlex"
+                ],
+                "citation_count.2021": [
+                    "OpenAlex"
+                ],
+                "citation_count.2020": [
+                    "OpenAlex"
+                ],
+                "citation_count.2019": [
+                    "OpenAlex"
+                ],
+                "citation_count.2018": [
+                    "OpenAlex"
+                ],
+                "publication.journal": [
+                    "OpenAlexLocal",
+                    "CrossRef"
+                ]
+            },
+            "citation_count": "236"
+        },
+        {
+            "key": "freire2008provenance",
+            "doi": "10.1109/MCSE.2008.79",
+            "added": [
+                "author",
+                "journal",
+                "volume"
+            ],
+            "changed": [],
+            "sources": {
+                "citation_count.total": [
+                    "CrossRef"
+                ],
+                "citation_count.2025": [
+                    "OpenAlex"
+                ],
+                "citation_count.2024": [
+                    "OpenAlex"
+                ],
+                "citation_count.2023": [
+                    "OpenAlex"
+                ],
+                "citation_count.2022": [
+                    "OpenAlex"
+                ],
+                "citation_count.2021": [
+                    "OpenAlex"
+                ],
+                "citation_count.2020": [
+                    "OpenAlex"
+                ],
+                "citation_count.2019": [
+                    "OpenAlex"
+                ],
+                "citation_count.2018": [
+                    "OpenAlex"
+                ],
+                "citation_count.2017": [
+                    "OpenAlex"
+                ],
+                "citation_count.2016": [
+                    "OpenAlex"
+                ],
+                "citation_count.2015": [
+                    "OpenAlex"
+                ],
+                "publication.journal": [
+                    "CrossRef"
+                ]
+            },
+            "citation_count": "366"
+        },
+        {
+            "key": "pimentel2017noworkflow",
+            "doi": "10.14778/3137765.3137789",
+            "added": [
+                "author",
+                "journal",
+                "volume"
+            ],
+            "changed": [],
+            "sources": {
+                "citation_count.total": [
+                    "OpenAlexLocal"
+                ],
+                "citation_count.2025": [
+                    "OpenAlex"
+                ],
+                "citation_count.2024": [
+                    "OpenAlex"
+                ],
+                "citation_count.2023": [
+                    "OpenAlex"
+                ],
+                "citation_count.2022": [
+                    "OpenAlex"
+                ],
+                "citation_count.2021": [
+                    "OpenAlex"
+                ],
+                "citation_count.2020": [
+                    "OpenAlex"
+                ],
+                "citation_count.2019": [
+                    "OpenAlex"
+                ],
+                "citation_count.2018": [
+                    "OpenAlex"
+                ],
+                "citation_count.2015": [
+                    "OpenAlex"
+                ],
+                "publication.journal": [
+                    "OpenAlexLocal",
+                    "CrossRef"
+                ]
+            },
+            "citation_count": "57"
+        },
+        {
+            "key": "wilkinson2016fair",
+            "doi": "10.1038/sdata.2016.18",
+            "added": [
+                "author",
+                "journal",
+                "volume"
+            ],
+            "changed": [],
+            "sources": {
+                "citation_count.total": [
+                    "OpenAlexLocal"
+                ],
+                "citation_count.2025": [
+                    "OpenAlex"
+                ],
+                "citation_count.2024": [
+                    "OpenAlex"
+                ],
+                "citation_count.2023": [
+                    "OpenAlex"
+                ],
+                "citation_count.2022": [
+                    "OpenAlex"
+                ],
+                "citation_count.2021": [
+                    "OpenAlex"
+                ],
+                "citation_count.2020": [
+                    "OpenAlex"
+                ],
+                "citation_count.2019": [
+                    "OpenAlex"
+                ],
+                "citation_count.2018": [
+                    "OpenAlex"
+                ],
+                "citation_count.2017": [
+                    "OpenAlex"
+                ],
+                "citation_count.2016": [
+                    "OpenAlex"
+                ],
+                "citation_count.2015": [
+                    "OpenAlex"
+                ],
+                "publication.journal": [
+                    "OpenAlexLocal",
+                    "CrossRef"
+                ]
+            },
+            "citation_count": "16229"
+        },
         {
             "key": "lecun1998gradient",
             "doi": "10.1109/5.726791",
@@ -120,30 +474,17 @@
             "citation_count": "31489"
         },
         {
-            "key": "pedregosa2011scikit",
-            "doi": "10.48550/arxiv.1201.0490",
+            "key": "varoquaux2015scikit",
+            "doi": "10.1145/2786984.2786995",
             "added": [
                 "author",
                 "journal",
-                "doi"
+                "volume"
             ],
-            "changed": [
-                "year"
-            ],
+            "changed": [],
             "sources": {
-                "id.doi": [
-                    "URL",
-                    "OpenAlexLocal",
-                    "Semantic_Scholar",
-                    "CrossRef",
-                    "OpenAlex",
-                    "PubMed"
-                ],
-                "id.arxiv_id": [
-                    "input"
-                ],
                 "citation_count.total": [
-                    "OpenAlex"
+                    "OpenAlexLocal"
                 ],
                 "citation_count.2025": [
                     "OpenAlex"
@@ -179,10 +520,117 @@
                     "OpenAlex"
                 ],
                 "publication.journal": [
-                    "OpenAlex"
+                    "OpenAlexLocal"
                 ]
             },
-            "citation_count": "71909"
+            "citation_count": "650"
+        },
+        {
+            "key": "harris2020array",
+            "doi": "10.1038/s41586-020-2649-2",
+            "added": [
+                "author",
+                "journal",
+                "volume"
+            ],
+            "changed": [],
+            "sources": {
+                "citation_count.total": [
+                    "OpenAlexLocal"
+                ],
+                "citation_count.2025": [
+                    "OpenAlex"
+                ],
+                "citation_count.2024": [
+                    "OpenAlex"
+                ],
+                "citation_count.2023": [
+                    "OpenAlex"
+                ],
+                "citation_count.2022": [
+                    "OpenAlex"
+                ],
+                "citation_count.2021": [
+                    "OpenAlex"
+                ],
+                "citation_count.2020": [
+                    "OpenAlex"
+                ],
+                "citation_count.2019": [
+                    "OpenAlex"
+                ],
+                "citation_count.2018": [
+                    "OpenAlex"
+                ],
+                "citation_count.2017": [
+                    "OpenAlex"
+                ],
+                "citation_count.2016": [
+                    "OpenAlex"
+                ],
+                "citation_count.2015": [
+                    "OpenAlex"
+                ],
+                "publication.journal": [
+                    "OpenAlexLocal",
+                    "CrossRef",
+                    "PubMed"
+                ]
+            },
+            "citation_count": "19589"
+        },
+        {
+            "key": "dietterich1998approximate",
+            "doi": "10.1162/089976698300017197",
+            "added": [
+                "author",
+                "journal",
+                "volume"
+            ],
+            "changed": [],
+            "sources": {
+                "citation_count.total": [
+                    "OpenAlexLocal"
+                ],
+                "citation_count.2025": [
+                    "OpenAlex"
+                ],
+                "citation_count.2024": [
+                    "OpenAlex"
+                ],
+                "citation_count.2023": [
+                    "OpenAlex"
+                ],
+                "citation_count.2022": [
+                    "OpenAlex"
+                ],
+                "citation_count.2021": [
+                    "OpenAlex"
+                ],
+                "citation_count.2020": [
+                    "OpenAlex"
+                ],
+                "citation_count.2019": [
+                    "OpenAlex"
+                ],
+                "citation_count.2018": [
+                    "OpenAlex"
+                ],
+                "citation_count.2017": [
+                    "OpenAlex"
+                ],
+                "citation_count.2016": [
+                    "OpenAlex"
+                ],
+                "citation_count.2015": [
+                    "OpenAlex"
+                ],
+                "publication.journal": [
+                    "OpenAlexLocal",
+                    "CrossRef"
+                ]
+            },
+            "citation_count": "3512"
         },
         {
             "key": "mcnemar1947note",
@@ -236,6 +684,263 @@
                 ]
             },
             "citation_count": "4307"
+        },
+        {
+            "key": "edwards1948note",
+            "doi": "10.1007/BF02289261",
+            "added": [
+                "author",
+                "journal",
+                "volume"
+            ],
+            "changed": [],
+            "sources": {
+                "citation_count.total": [
+                    "CrossRef"
+                ],
+                "citation_count.2025": [
+                    "OpenAlex"
+                ],
+                "citation_count.2024": [
+                    "OpenAlex"
+                ],
+                "citation_count.2023": [
+                    "OpenAlex"
+                ],
+                "citation_count.2022": [
+                    "OpenAlex"
+                ],
+                "citation_count.2021": [
+                    "OpenAlex"
+                ],
+                "citation_count.2020": [
+                    "OpenAlex"
+                ],
+                "citation_count.2019": [
+                    "OpenAlex"
+                ],
+                "citation_count.2018": [
+                    "OpenAlex"
+                ],
+                "citation_count.2017": [
+                    "OpenAlex"
+                ],
+                "citation_count.2016": [
+                    "OpenAlex"
+                ],
+                "citation_count.2015": [
+                    "OpenAlex"
+                ],
+                "publication.journal": [
+                    "CrossRef",
+                    "PubMed"
+                ]
+            },
+            "citation_count": "171"
+        },
+        {
+            "key": "fagerland2013mcnemar",
+            "doi": "10.1186/1471-2288-13-91",
+            "added": [
+                "author",
+                "journal",
+                "volume"
+            ],
+            "changed": [],
+            "sources": {
+                "citation_count.total": [
+                    "OpenAlexLocal"
+                ],
+                "citation_count.2025": [
+                    "OpenAlex"
+                ],
+                "citation_count.2024": [
+                    "OpenAlex"
+                ],
+                "citation_count.2023": [
+                    "OpenAlex"
+                ],
+                "citation_count.2022": [
+                    "OpenAlex"
+                ],
+                "citation_count.2021": [
+                    "OpenAlex"
+                ],
+                "citation_count.2020": [
+                    "OpenAlex"
+                ],
+                "citation_count.2019": [
+                    "OpenAlex"
+                ],
+                "citation_count.2018": [
+                    "OpenAlex"
+                ],
+                "citation_count.2017": [
+                    "OpenAlex"
+                ],
+                "citation_count.2016": [
+                    "OpenAlex"
+                ],
+                "citation_count.2015": [
+                    "OpenAlex"
+                ],
+                "publication.journal": [
+                    "OpenAlexLocal",
+                    "CrossRef"
+                ]
+            },
+            "citation_count": "351"
+        },
+        {
+            "key": "matthews1975comparison",
+            "doi": "10.1016/0005-2795(75)90109-9",
+            "added": [
+                "author",
+                "journal",
+                "volume"
+            ],
+            "changed": [],
+            "sources": {
+                "citation_count.total": [
+                    "OpenAlexLocal"
+                ],
+                "citation_count.2025": [
+                    "OpenAlex"
+                ],
+                "citation_count.2024": [
+                    "OpenAlex"
+                ],
+                "citation_count.2023": [
+                    "OpenAlex"
+                ],
+                "citation_count.2022": [
+                    "OpenAlex"
+                ],
+                "citation_count.2021": [
+                    "OpenAlex"
+                ],
+                "citation_count.2020": [
+                    "OpenAlex"
+                ],
+                "citation_count.2019": [
+                    "OpenAlex"
+                ],
+                "citation_count.2018": [
+                    "OpenAlex"
+                ],
+                "citation_count.2017": [
+                    "OpenAlex"
+                ],
+                "citation_count.2016": [
+                    "OpenAlex"
+                ],
+                "citation_count.2015": [
+                    "OpenAlex"
+                ],
+                "publication.journal": [
+                    "OpenAlexLocal",
+                    "CrossRef"
+                ]
+            },
+            "citation_count": "5188"
+        },
+        {
+            "key": "chicco2020advantages",
+            "doi": "10.1186/s12864-019-6413-7",
+            "added": [
+                "author",
+                "journal",
+                "volume"
+            ],
+            "changed": [],
+            "sources": {
+                "citation_count.total": [
+                    "OpenAlexLocal"
+                ],
+                "citation_count.2025": [
+                    "OpenAlex"
+                ],
+                "citation_count.2024": [
+                    "OpenAlex"
+                ],
+                "citation_count.2023": [
+                    "OpenAlex"
+                ],
+                "citation_count.2022": [
+                    "OpenAlex"
+                ],
+                "citation_count.2021": [
+                    "OpenAlex"
+                ],
+                "citation_count.2020": [
+                    "OpenAlex"
+                ],
+                "citation_count.2019": [
+                    "OpenAlex"
+                ],
+                "citation_count.2018": [
+                    "OpenAlex"
+                ],
+                "citation_count.2016": [
+                    "OpenAlex"
+                ],
+                "publication.journal": [
+                    "OpenAlexLocal",
+                    "CrossRef"
+                ]
+            },
+            "citation_count": "5204"
+        },
+        {
+            "key": "brodersen2010balanced",
+            "doi": "10.1109/ICPR.2010.764",
+            "added": [
+                "author",
+                "journal"
+            ],
+            "changed": [],
+            "sources": {
+                "citation_count.total": [
+                    "CrossRef"
+                ],
+                "citation_count.2025": [
+                    "OpenAlex"
+                ],
+                "citation_count.2024": [
+                    "OpenAlex"
+                ],
+                "citation_count.2023": [
+                    "OpenAlex"
+                ],
+                "citation_count.2022": [
+                    "OpenAlex"
+                ],
+                "citation_count.2021": [
+                    "OpenAlex"
+                ],
+                "citation_count.2020": [
+                    "OpenAlex"
+                ],
+                "citation_count.2019": [
+                    "OpenAlex"
+                ],
+                "citation_count.2018": [
+                    "OpenAlex"
+                ],
+                "citation_count.2017": [
+                    "OpenAlex"
+                ],
+                "citation_count.2016": [
+                    "OpenAlex"
+                ],
+                "citation_count.2015": [
+                    "OpenAlex"
+                ],
+                "publication.journal": [
+                    "CrossRef"
+                ]
+            },
+            "citation_count": "1451"
         }
     ]
 }

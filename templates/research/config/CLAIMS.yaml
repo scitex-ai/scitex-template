@@ -1,9 +1,17 @@
-# Manuscript claims, one section per kind a reader sees in the live paper:
-# sentences, values, statistics, tables (figures are found from their
+# Manuscript claims registered from data, one section per kind a reader sees
+# in the live paper: values, statistics, tables (figures are found from their
 # captions). scripts/mnist/05_register_claims.py registers every entry
 # through scitex-writer into the scitex-clew store; the manuscript writes each
 # as \clewval{<ID>} (the claim with its provenance mark: a coloured underline
 # showing whether it still matches its source).
+#
+# The two other kinds are written in the manuscript itself and registered by
+# scitex-writer at every compile:
+#   sentence  \sclaim{<id>}{<supports>}{<sentence>}: a conclusion resting on
+#             the claims, citations (cite:<key>) and files (file:<path>) it
+#             names, plus every \clewval and \cite inside it
+#   citation  every \cite{<key>}: the bib entry, checked against the record
+#             its DOI resolves to
 #
 #   SOURCE  key of CONFIG.PATH.RESULTS / CONFIG.PATH.MNIST (the file the value
 #           is read from; it must have been written by a recorded run)
@@ -12,10 +20,25 @@
 #   DIGITS  decimals the value is written with in the text (sets the implied
 #           tolerance); 0 = integer
 #
-# Numbers typed into the manuscript without an entry here are NOT checked.
+# Every number in the manuscript is one of these claims: none is typed.
 
 # Single numbers in the text.
 ITEMS:
+  - ID: n_train_full
+    CONTEXT: Number of images in the official MNIST training set
+    SOURCE: MNIST.DATASET_RECORD
+    POINTER: /n_train_full
+    DIGITS: 0
+  - ID: n_test
+    CONTEXT: Number of images in the official MNIST test set
+    SOURCE: MNIST.DATASET_RECORD
+    POINTER: /n_test
+    DIGITS: 0
+  - ID: n_pixels
+    CONTEXT: Pixels per MNIST image (the classifiers' input features)
+    SOURCE: MNIST.DATASET_RECORD
+    POINTER: /n_pixels
+    DIGITS: 0
   - ID: n_train
     CONTEXT: Number of training images drawn from the MNIST training set
     SOURCE: MNIST.DATASET_RECORD
@@ -41,32 +64,25 @@ ITEMS:
     SOURCE: RESULTS.MCNEMAR
     POINTER: /only_logreg_correct
     DIGITS: 0
-
-# Key sentences: the wording is the author's, every number in it is filled
-# from its source and checked. TEMPLATE uses Python format fields named by
-# NUMBERS; all NUMBERS come from one SOURCE.
-SENTENCES:
-  - ID: svc_more_accurate
-    CONTEXT: Key finding -- the RBF-SVM is more accurate than logistic regression
-    SOURCE: RESULTS.METRICS
-    TEMPLATE: >-
-      The support-vector machine classified more test images correctly than
-      logistic regression ({svc:.4f} vs {logreg:.4f} accuracy).
-    NUMBERS:
-      - {NAME: svc, POINTER: /SVC/accuracy, DIGITS: 4}
-      - {NAME: logreg, POINTER: /LOGREG/accuracy, DIGITS: 4}
+  - ID: mcnemar_alpha
+    CONTEXT: Significance level of McNemar's test
+    SOURCE: RESULTS.MCNEMAR
+    POINTER: /alpha
+    DIGITS: 2
 
 # Statistical test results, typeset by scitex-writer from their fields
-# (chi2 + df -> chi^2(df) = x). FIELDS are located in SOURCE and checked;
-# the p-value is shown as reported by the test (P_POINTER) but, being below
-# the display floor (p < 0.001), is not compared digit by digit.
+# (chi2 + df -> chi^2(df) = x; odds_ratio -> OR = x, the effect size
+# scitex-stats reports for McNemar's test). FIELDS are located in SOURCE and
+# checked; the p-value is shown as reported by the test (P_POINTER) but,
+# being below the display floor (p < 0.001), is not compared digit by digit.
 STATISTICS:
   - ID: mcnemar_test
-    CONTEXT: McNemar's test (continuity-corrected), logistic regression vs RBF-SVM
+    CONTEXT: McNemar's test (continuity-corrected), logistic regression vs RBF-SVM, with its odds ratio
     SOURCE: RESULTS.MCNEMAR
     FIELDS:
       - {NAME: chi2, POINTER: /statistic, DIGITS: 2}
       - {NAME: df, POINTER: /df, DIGITS: 0}
+      - {NAME: odds_ratio, POINTER: /odds_ratio, DIGITS: 2}
     P_POINTER: /pvalue
 
 # Results tables: a table claim (\label{tab:<ID>}, its caption in

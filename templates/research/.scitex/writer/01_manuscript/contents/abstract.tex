@@ -2,13 +2,20 @@
 \begin{abstract}
   \pdfbookmark[1]{Abstract}{abstract}
 
-We compare logistic regression with an RBF support-vector machine on a
-subset of the MNIST handwritten digits, as the worked example of the SciTeX
-research template. The data are fetched with a verified checksum, every
-analysis step records its inputs and outputs, and every result number in
-the text is a registered claim linked to the computation that produced it.
-The accompanying live paper shows, for each claim, whether that link still
-holds and, when it does not, where it broke.
+Results in computational science are rarely linked to the code and data
+that produced them, so a reader cannot check a number in a paper against its
+source. We show such a check on a small, familiar analysis: logistic
+regression and a support-vector machine with a radial-basis-function kernel,
+trained on a random subset of the MNIST handwritten digits and evaluated on
+its official test set. The support-vector machine was more accurate
+(\clewval{svc_accuracy} vs \clewval{logreg_accuracy}), and McNemar's test on
+the paired test-set outcomes confirmed the difference with a large odds
+ratio. The data were fetched with a verified checksum, every analysis step
+recorded its inputs and outputs, and every number, test, table, figure,
+conclusion and reference in the text is a registered claim linked to the
+computation, the evidence or the cited work it rests on. The accompanying
+live paper shows, for each claim, whether that link still holds and, when
+it does not, where it broke.
 
 \vspace{1em}
 \end{abstract}
