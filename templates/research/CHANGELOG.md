@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (a complete short paper with every claim kind)
+- The showcase manuscript is a complete short paper: an Introduction
+  grounded in the reproducibility and provenance literature, Methods with
+  the evaluation metrics and the statistical test justified by references,
+  Results, a Discussion with conclusions and limitations, and 18
+  references, each with a DOI.
+- Sentence claims are `\sclaim{<id>}{<supports>}{<sentence>}` (scitex-writer
+  2.52, scitex-clew 0.56): the Discussion's conclusions rest on the McNemar
+  test, Table 1, Figure 1, the accuracies and the cited papers; a Methods
+  sentence rests on `config/MNIST.yaml`. The template-filled `SENTENCES`
+  section of `config/CLAIMS.yaml` is gone.
+- Citation claims: every `\citep` key is registered at compile and checked
+  against the record its DOI resolves to (offline `crossref-local` /
+  `openalex-local`), besides scitex-scholar's citation verdicts.
+- The statistic carries its effect size: McNemar's odds ratio from
+  scitex-stats, typeset as `OR` by scitex-writer 2.52.2.
+- No number in the text is typed: the dataset sizes and the image size
+  are value claims from the dataset record, and the significance level
+  from the test result; the two non-result numbers (a survey size quoted
+  from the literature, a licence version) are `\noclaim{}`.
+- Floors: scitex-writer 2.52.2, scitex-clew 0.56.0, scitex-live-paper
+  0.5.40, scitex-stats 1.2.0, scitex-scholar 1.29.8.
+
 ### Fixed (Figure 1)
 - Figure 1 is composed in figrecipe's tiled (mm) mode, so every panel keeps
   its rendered millimetre size; with figrecipe 0.47.9 the A-C labels sit

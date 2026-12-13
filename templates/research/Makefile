@@ -36,8 +36,8 @@ BUNDLE     := data/live_paper/bundle
 SITE       := data/live_paper/site
 LP_HOST    ?= 127.0.0.1
 LP_PORT    ?= 8765
-# Every declared claim (values, sentences, statistics, tables) of config/CLAIMS.yaml
-CLAIM_IDS   = $$($(PYTHON) -c "import yaml;c=yaml.safe_load(open('config/CLAIMS.yaml'));print(' '.join(i['ID'] for k in ('ITEMS','SENTENCES','STATISTICS','TABLES') for i in c.get(k) or []))")
+# Every claim of config/CLAIMS.yaml (values, statistics, tables)
+CLAIM_IDS   = $$($(PYTHON) -c "import yaml;c=yaml.safe_load(open('config/CLAIMS.yaml'));print(' '.join(i['ID'] for k in ('ITEMS','STATISTICS','TABLES') for i in c.get(k) or []))")
 
 help:
 	@echo ""
@@ -160,9 +160,11 @@ live-paper: live-paper-build
 	@echo "     shows its state, stated vs source value, file and JSON pointer, and"
 	@echo "     its minimal graph: claim <- metrics.json <- training run <- arrays"
 	@echo "     <- the MNIST file scitex-dataset fetched (sha256-pinned source)."
-	@echo "     Figure 1 is framed too: its claim leads to the run that drew it."
-	@echo "  3. '10,000 images of the official test set' in the Results is NOT boxed:"
-	@echo "     it was typed by hand and not registered, so the live paper says nothing about it."
+	@echo "     Figure 1 has a bar on its left: its claim leads to the run that drew it."
+	@echo "  3. In the Discussion, click a conclusion sentence: it is a sentence claim"
+	@echo "     (\\\\sclaim) resting on the test, the table, the figure and the papers it"
+	@echo "     cites; it stays verified only while all of them do. The Citations tab"
+	@echo "     lists every reference with the record its DOI resolves to."
 	@echo "  4. Then run 'make demo-fault' and open data/live_paper/site-fault/paper.html:"
 	@echo "     the changed claims move to the top, and their graph marks where the"
 	@echo "     evidence broke (the CHANGED metrics.json)."

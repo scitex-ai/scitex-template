@@ -16,12 +16,21 @@ number: each result in the manuscript is a **registered claim** that points
 to the file and the field it was read from, every file points to the run
 that wrote it, and the **live paper** shows which of those links still hold.
 
-The manuscript registers a claim of every kind the live paper lists:
-**values** (the accuracies, the training-set size), a key **sentence** whose
-numbers are filled from data, a **statistic** (McNemar's test, typeset from
-its fields), a results **table** whose every cell is a claim, and the
-**figure**. All are declared in `config/CLAIMS.yaml` (the figure is found
-from its caption) and checked by `clew verify --strict`.
+The manuscript is a complete short paper (Introduction, Methods, Results,
+Discussion, references) with a claim of every kind the live paper lists:
+
+| Kind | In the showcase | Declared in |
+|---|---|---|
+| **value** | dataset sizes, training-set size, accuracies, discordant counts, alpha | `config/CLAIMS.yaml` `ITEMS`, `\clewval{<id>}` |
+| **statistic** | McNemar's test with its effect size, χ²(df), p and odds ratio (scitex-stats) | `config/CLAIMS.yaml` `STATISTICS` |
+| **table** | Table 1, every cell a value claim | `config/CLAIMS.yaml` `TABLES` + caption |
+| **figure** | Figure 1, linked to the run that drew it | its caption's `\label{fig:<name>}` |
+| **sentence** | the Discussion's conclusions and one Methods sentence, each resting on the test, table, figure, values, cited papers or config file it names | `\sclaim{<id>}{<supports>}{<sentence>}` in the text |
+| **citation** | every reference (18), each with a DOI, checked against the record the DOI resolves to | `\citep{<key>}` + `config/references_seed.bib` |
+
+Every number in the text is a claim; none is typed. `clew verify --strict`
+checks them all; a sentence stays verified only while everything it rests
+on does.
 
 ## Quick start
 
@@ -68,9 +77,11 @@ holds this bundle. To open a bundle yourself:
    file scitex-dataset fetched (pinned as a trusted source by
    `make register-source`). Every claim has a deep link,
    `#claim-<id>`.
-4. **Look for what is not highlighted.** "all 10,000 images of the official
-   test set" in the Results was typed by hand and not registered, so it gets
-   no verdict: the live paper assesses only registered claims.
+4. **Click a conclusion in the Discussion.** It is a sentence claim: its
+   graph joins the test, table, figure, values and cited papers it rests on,
+   and it is verified only while all of them are. The **Citations** tab
+   lists every reference with the record its DOI resolves to. Speculation
+   (the "plausible reason" sentence) is plain prose and gets no verdict.
 5. **Break something**: `make demo-fault` hand-edits the SVM accuracy in
    `metrics.json`, shows that `clew verify --strict` fails, renders the
    faulty live paper to `data/live_paper/site-fault/` (the claims list names
@@ -79,12 +90,15 @@ holds this bundle. To open a bundle yourself:
 
 ### What the live paper does not check
 
-Only registered claims are assessed. A number typed into the text (the
-dataset sizes in the Methods) or an unregistered sentence is not checked; in
-a registered sentence only its numbers are checked, not its wording, and the
-`p < 0.001` of the registered McNemar test is shown, not compared digit by
-digit. Registering a claim (an entry in `config/CLAIMS.yaml` and
-`\clewval{<id>}` in the text) is what makes it checkable.
+Only registered claims are assessed. A number typed into the text or a
+sentence outside `\sclaim` is not checked. A sentence claim is checked
+through its evidence, not its reasoning: Clew confirms that every claim,
+citation and file it rests on still verifies, not that the inference is
+sound. A citation is checked against the record its DOI resolves to in an
+offline corpus (`crossref-local` or `openalex-local`; without one it is
+"suspect: unchecked", never passed). The `p < 0.001` of the McNemar test is
+shown, not compared digit by digit. Definitions, hypotheses and speculation
+stay plain prose. Registering a claim is what makes it checkable.
 
 ### Provenance marks in the PDF
 
@@ -105,10 +119,10 @@ live paper boxes. Set `clew_presentation: off` to compile without them.
 | `fetch` | Download MNIST once (sha256-checked, cached in `data/raw/`), draw the training subset | scitex-dataset, scitex-repro |
 | `register-source` | Pin the downloaded file as a trusted source | scitex-clew |
 | `train` | Logistic regression and RBF-SVM; accuracy, balanced accuracy, MCC | scitex-ml |
-| `stats` | McNemar's test on the paired test-set outcomes | scitex-stats |
+| `stats` | McNemar's test on the paired test-set outcomes, with its odds ratio (effect size) | scitex-stats |
 | `figures` | Three panels in mm (SCITEX style), composed from their recipes | figrecipe |
 | `notebook` | The same contract in a notebook, executed and verified | scitex-notebook |
-| `claims` | Register every claim of `config/CLAIMS.yaml` (values, sentence, statistic, table cells) and the figure, each with its locator; write the table's CSV | scitex-writer -> scitex-clew |
+| `claims` | Register every claim of `config/CLAIMS.yaml` (values, statistic, table cells) and the figure, each with its locator; write the table's CSV. Sentence and citation claims are registered from the text at each compile | scitex-writer -> scitex-clew |
 | `paper` | Compile the manuscript (`.scitex/writer/`, alias `manuscript/`) to PDF | scitex-writer |
 | `live-paper-build` | Bundle (`clew export-live-paper`: PDF, claims, evidence, figures, claim positions, citation verdicts) + static site in `data/live_paper/site/` | scitex-clew, scitex-live-paper |
 | `live-paper` | Serve the bundle in the standalone Live Paper viewer (the reader SciTeX Hub shows) | scitex-live-paper |

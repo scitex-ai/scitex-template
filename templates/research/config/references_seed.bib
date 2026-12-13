@@ -1,8 +1,58 @@
-% Minimal seed for the MNIST showcase: title + year + one identifier (DOI or arXiv).
+% Minimal seed for the MNIST showcase: title + year + DOI.
 % Everything else (authors, journal, volume, ...) is filled by scitex-scholar
 % (`make refs`, scripts/mnist/00_resolve_references.py). Do not hand-add metadata
 % here. Authors are deliberately omitted: scholar fills the author list only
 % when the seed has none.
+%
+% Every entry has a DOI registered with Crossref, so each citation can be
+% checked against its source: by scitex-scholar when the manuscript compiles
+% (citation-verification.json) and by scitex-clew as a citation claim
+% (title, first author and year compared with the DOI's record).
+
+% --- Reproducibility and provenance (Introduction) ---
+@article{baker2016reproducibility,
+  title  = {1,500 scientists lift the lid on reproducibility},
+  year   = {2016},
+  doi    = {10.1038/533452a}
+}
+
+@article{peng2011reproducible,
+  title  = {Reproducible Research in Computational Science},
+  year   = {2011},
+  doi    = {10.1126/science.1213847}
+}
+
+@article{sandve2013ten,
+  title  = {Ten Simple Rules for Reproducible Computational Research},
+  year   = {2013},
+  doi    = {10.1371/journal.pcbi.1003285}
+}
+
+@article{gundersen2018state,
+  title  = {State of the Art: Reproducibility in Artificial Intelligence},
+  year   = {2018},
+  doi    = {10.1609/aaai.v32i1.11503}
+}
+
+@article{freire2008provenance,
+  title  = {Provenance for Computational Tasks: A Survey},
+  year   = {2008},
+  doi    = {10.1109/MCSE.2008.79}
+}
+
+@article{pimentel2017noworkflow,
+  title  = {noWorkflow},
+  year   = {2017},
+  doi    = {10.14778/3137765.3137789}
+}
+
+@article{wilkinson2016fair,
+  title  = {The FAIR Guiding Principles for scientific data management and stewardship},
+  year   = {2016},
+  doi    = {10.1038/sdata.2016.18}
+}
+
+% --- Data and classifiers (Introduction, Methods) ---
 @article{lecun1998gradient,
   title  = {Gradient-based learning applied to document recognition},
   year   = {1998},
@@ -15,15 +65,57 @@
   doi    = {10.1007/BF00994018}
 }
 
-@article{pedregosa2011scikit,
-  title  = {Scikit-learn: Machine Learning in Python},
-  year   = {2011},
-  eprint = {1201.0490},
-  archiveprefix = {arXiv}
+@article{varoquaux2015scikit,
+  title  = {Scikit-learn},
+  year   = {2015},
+  doi    = {10.1145/2786984.2786995}
+}
+
+@article{harris2020array,
+  title  = {Array programming with NumPy},
+  year   = {2020},
+  doi    = {10.1038/s41586-020-2649-2}
+}
+
+% --- Evaluation and statistics (Methods) ---
+@article{dietterich1998approximate,
+  title  = {Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms},
+  year   = {1998},
+  doi    = {10.1162/089976698300017197}
 }
 
 @article{mcnemar1947note,
   title  = {Note on the sampling error of the difference between correlated proportions or percentages},
   year   = {1947},
   doi    = {10.1007/BF02295996}
+}
+
+@article{edwards1948note,
+  title  = {Note on the "correction for continuity" in testing the significance of the difference between correlated proportions},
+  year   = {1948},
+  doi    = {10.1007/BF02289261}
+}
+
+@article{fagerland2013mcnemar,
+  title  = {The McNemar test for binary matched-pairs data: mid-p and asymptotic are better than exact conditional},
+  year   = {2013},
+  doi    = {10.1186/1471-2288-13-91}
+}
+
+@article{matthews1975comparison,
+  title  = {Comparison of the predicted and observed secondary structure of T4 phage lysozyme},
+  year   = {1975},
+  doi    = {10.1016/0005-2795(75)90109-9}
+}
+
+@article{chicco2020advantages,
+  title  = {The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation},
+  year   = {2020},
+  doi    = {10.1186/s12864-019-6413-7}
+}
+
+@inproceedings{brodersen2010balanced,
+  title  = {The Balanced Accuracy and Its Posterior Distribution},
+  year   = {2010},
+  doi    = {10.1109/ICPR.2010.764}
 }
