@@ -1,15 +1,43 @@
 %% -*- coding: utf-8 -*-
 \section{Discussion}
 
-The support-vector machine outperformed logistic regression on this small
-training subset, as expected for a non-linear classifier on raw pixels.
-The more useful outcome of this example is the record behind the numbers:
-each registered claim resolves to a recorded run, its inputs, and the
-downloaded data file with its published checksum. If any of these changes,
-\texttt{clew verify} fails and the live paper marks the affected claims and
-the node where the evidence broke.
+\sclaim{svc_outperforms_logreg}{mcnemar_test,01_classifier_metrics}{On the
+same test images, the support-vector machine corrected many more of the
+errors of logistic regression than it introduced, and the paired test rules
+out chance as the explanation of its higher accuracy.}
+\sclaim{advantage_not_from_class_balance}{01_classifier_metrics}{The
+advantage is not an artefact of unequal class sizes: balanced accuracy and
+the MCC, which correct for them~\citep{brodersen2010balanced,chicco2020advantages},
+rank the two classifiers in the same order as accuracy.}
+\sclaim{advantage_on_every_digit}{01_mnist_overview}{Nor is it confined to a
+few digits, since the support-vector machine had the higher recall for
+every digit class.}
+\sclaim{agrees_with_literature}{svc_accuracy,logreg_accuracy}{This ordering
+agrees with the original benchmarks on MNIST, in which kernel methods and
+other non-linear classifiers outperformed linear
+ones~\citep{lecun1998gradient,cortes1995support}.}
+A plausible reason is that the radial-basis-function kernel can separate
+digit classes whose pixel patterns overlap linearly, such as \noclaim{4 and 9}, which
+a linear decision boundary on raw pixels cannot.
 
-Numbers that are not registered, such as the dataset sizes typed into the
-Methods, are not checked. Registering a number is what makes it checkable.
+The comparison has the limits of a worked example. Each classifier was
+trained once, on one training subset and with one setting of its
+hyper-parameters, so the size of the gap, though not its direction, may
+change with a larger training set or with tuning. McNemar's test accounts
+for the variation due to the test set but not for the variation due to
+training~\citep{dietterich1998approximate}; repeated training on resampled
+subsets would be needed to estimate that.
+
+The more general outcome of this example is the record behind the text.
+Every number, the statistical test, the table, the figure and each
+conclusion above is a registered claim whose evidence resolves to recorded
+runs, their inputs and the downloaded data file with its published
+checksum.
+If any of these changes, \texttt{clew verify} fails and the live paper marks
+the affected claims, including the conclusions that rest on them, and the
+node where the evidence broke. This is the per-statement link between
+results and their computation that guides to reproducible research ask
+for~\citep{sandve2013ten}, made checkable by the reader rather than asserted
+by the author.
 
 %%%% EOF

@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 # File: scripts/mnist/05_register_claims.py
 
-"""Register every claim of the manuscript (scitex-writer -> clew).
+"""Register the manuscript's claims that come from data (scitex-writer -> clew).
 
-One claim of each kind a reader sees in the live paper: values, a key
-sentence, a statistical test, a results table whose cells are claims, and
-the figures.
+Values, a statistical test with its effect size, a results table whose
+cells are claims, and the figures. The two other kinds a reader sees in the
+live paper are written in the manuscript and registered by scitex-writer at
+every compile: sentences (\\sclaim{id}{supports}{text}, verified through the
+claims and citations they rest on) and citations (every \\cite key, checked
+against the record its DOI resolves to).
 
 Values. For every entry of config/CLAIMS.yaml this script reads the value
 from the file a recorded run wrote (through scitex-io, so the read is
@@ -17,12 +20,9 @@ with:
   * the source file and a JSON-pointer locator, so `clew verify` re-reads
     the value and compares it with what the text states.
 
-Sentences. A key sentence's wording comes from config/CLAIMS.yaml; each
-number in it is read from its source and located there, so clew checks the
-numbers the sentence states (scitex-writer claim type "sentence").
-
-Statistics. A test result is registered with its fields (chi2, df, p);
-scitex-writer typesets it and clew checks the located fields.
+Statistics. A test result is registered with its fields (chi2, df, the
+odds ratio as effect size, p); scitex-writer typesets it and clew checks the
+located fields.
 
 Tables. The results table's every cell is a value claim located in the
 table's CSV by row and column. This script writes the CSV scitex-writer
@@ -190,19 +190,6 @@ def add_claim(workspace, claim_id, claim_type, value, logger, **kwargs):
     return result
 
 
-def register_sentences(workspace, CONFIG, logger):
-    """Each key sentence, its numbers filled from (and located in) its source."""
-    for entry in CONFIG.CLAIMS.SENTENCES:
-        path = eval(source_path(CONFIG, entry["SOURCE"]))
-        values, keys = located_numbers(sio.load(path), entry["NUMBERS"])
-        add_claim(
-            workspace, entry["ID"], "sentence",
-            {"template": " ".join(entry["TEMPLATE"].split()), **values},
-            logger, context=entry["CONTEXT"],
-            output_file=path.removeprefix("./"), source_keys=keys,
-        )  # fmt: skip
-
-
 def register_statistics(workspace, CONFIG, logger):
     """Each test result with its located fields and the reported p-value."""
     for entry in CONFIG.CLAIMS.STATISTICS:
@@ -309,7 +296,6 @@ def main(
             raise RuntimeError(f"claim {claim_id!r} was not registered: {result}")
         logger.success(f"claim {claim_id} = {value}  <- {path}#{pointer}")
 
-    register_sentences(workspace, CONFIG, logger)
     register_statistics(workspace, CONFIG, logger)
     register_tables(workspace, CONFIG, logger)
     register_figures(workspace, eval(CONFIG.PATH.PAPER.FIGURE_CAPTIONS), logger)
