@@ -74,6 +74,8 @@ _WRITER_PLACEHOLDER = "Replace this text"
 
 #: Default limit for one starter run (seconds).
 DEFAULT_TIMEOUT = 300
+#: How much of a run's output a :class:`StarterRun` keeps (characters).
+OUTPUT_TAIL = 4_000
 
 
 @dataclass(frozen=True)
@@ -166,6 +168,19 @@ def add_starter_pipeline(project_dir, writer_dir=None) -> list[Path]:
     return written
 
 
+def _as_text(stream) -> str:
+    """A captured stream as text.
+
+    ``TimeoutExpired`` carries the partial output as bytes even when the run
+    asked for text, so bytes are decoded here (undecodable bytes replaced).
+    """
+    if stream is None:
+        return ""
+    if isinstance(stream, bytes):
+        return stream.decode("utf-8", errors="replace")
+    return stream
+
+
 def run_starter_pipeline(
     project_dir,
     *,
@@ -194,7 +209,9 @@ def run_starter_pipeline(
     python
         Interpreter to run the script with. Default: this one.
     timeout
-        Seconds before the run is stopped and reported as failed.
+        Seconds before the run is stopped and reported as failed. A run
+        that times out keeps the tail of what it printed so far, so its
+        output shows where it was stuck.
     record
         Record the run and register the claims (default), or neither.
     """
@@ -204,6 +221,9 @@ def run_starter_pipeline(
         return StarterRun(False, None, reason=f"{STARTER_SCRIPT} not found")
     command = [python or sys.executable, STARTER_SCRIPT]
     run_env = dict(os.environ if env is None else env)
+    # Unbuffered, so a run that is stopped has already handed over what it
+    # printed; a buffered child loses its last lines when it is killed.
+    run_env.setdefault("PYTHONUNBUFFERED", "1")
     if not record:
         command.append(NO_CLAIMS_FLAG)
         run_env["SCITEX_CLEW_CAPTURE"] = "0"
@@ -218,14 +238,16 @@ def run_starter_pipeline(
             timeout=timeout,
         )
     except subprocess.TimeoutExpired as exc:
-        tail = (exc.stdout or "") if isinstance(exc.stdout, str) else ""
-        return StarterRun(False, None, tail[-4_000:], f"timed out after {timeout:g} s")
-    output = (done.stdout or "") + (done.stderr or "")
+        partial = _as_text(exc.stdout) + _as_text(exc.stderr)
+        return StarterRun(
+            False, None, partial[-OUTPUT_TAIL:], f"timed out after {timeout:g} s"
+        )
+    output = _as_text(done.stdout) + _as_text(done.stderr)
     if done.returncode != 0:
         return StarterRun(
-            False, done.returncode, output[-4_000:], f"exited {done.returncode}"
+            False, done.returncode, output[-OUTPUT_TAIL:], f"exited {done.returncode}"
         )
-    return StarterRun(True, 0, output[-4_000:])
+    return StarterRun(True, 0, output[-OUTPUT_TAIL:])
 
 
 def record_starter_run(

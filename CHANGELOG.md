@@ -6,6 +6,17 @@ All notable changes to `scitex-template` are documented here. Format follows
 
 ## [Unreleased]
 
+## [0.7.13] – 2026-12-17
+
+### Fixed
+- `run_starter_pipeline`: a run that times out keeps the tail of what it
+  printed. `TimeoutExpired` hands over the partial stdout/stderr as bytes,
+  which were dropped, so a timed-out run's `StarterRun.output` was empty and
+  never showed where the run was stuck. Both streams are now decoded (UTF-8,
+  undecodable bytes replaced) and their tail is kept; the run is unbuffered
+  (`PYTHONUNBUFFERED=1` unless the caller sets it) so the lines printed
+  before the stop are not lost in the child's buffer.
+
 ## [0.7.12] – 2026-12-13
 
 ### Added

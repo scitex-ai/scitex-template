@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import re
 import shutil
+import sys
 
 import pytest
 import yaml
@@ -130,6 +131,49 @@ def test_run_without_the_script_reports_why(tmp_path):
     outcome = run_starter_pipeline(project)
     # Assert
     assert "not found" in outcome.reason
+
+
+@pytest.fixture(name="timed_out_run")
+def _timed_out_run(tmp_path):
+    """A real starter script that prints, then sleeps past a short timeout."""
+    project, _ = _project(tmp_path)
+    script = project / STARTER_SCRIPT
+    script.parent.mkdir(parents=True)
+    script.write_text(
+        "import sys, time\n"
+        "print('STUCK-HERE-STDOUT')\n"
+        "print('STUCK-HERE-STDERR', file=sys.stderr)\n"
+        "time.sleep(60)\n",
+        encoding="utf-8",
+    )
+    return run_starter_pipeline(project, python=sys.executable, timeout=3)
+
+
+def test_timed_out_run_is_reported_as_timed_out(timed_out_run):
+    # Arrange
+    outcome = timed_out_run
+    # Act
+    reason = outcome.reason
+    # Assert
+    assert outcome.ok is False and "timed out" in reason
+
+
+def test_timed_out_run_keeps_partial_stdout(timed_out_run):
+    # Arrange
+    outcome = timed_out_run
+    # Act
+    output = outcome.output
+    # Assert
+    assert "STUCK-HERE-STDOUT" in output
+
+
+def test_timed_out_run_keeps_partial_stderr(timed_out_run):
+    # Arrange
+    outcome = timed_out_run
+    # Act
+    output = outcome.output
+    # Assert
+    assert "STUCK-HERE-STDERR" in output
 
 
 @pytest.fixture(name="failed_record")
