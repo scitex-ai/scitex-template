@@ -6,6 +6,8 @@ All notable changes to `scitex-template` are documented here. Format follows
 
 ## [Unreleased]
 
+## [0.7.12] – 2026-12-13
+
 ### Added
 - `templates/research`: the MNIST showcase manuscript is a complete short
   paper (Introduction, Methods, Results, Discussion, 18 references with
@@ -14,12 +16,34 @@ All notable changes to `scitex-template` are documented here. Format follows
   (`\sclaim` conclusions resting on the claims and references they name)
   and citation claims (every reference checked against the record its DOI
   resolves to). No number in the text is typed. Floors: scitex-writer
-  2.52.2, scitex-clew 0.56.1, scitex-live-paper 0.5.40, scitex-stats 1.2.0.
+  2.52.2, scitex-clew 0.56.1, scitex-live-paper 0.5.40, scitex-stats 1.2.0
+  (#108).
+
+## [0.7.11] – 2026-12-07
+
+### Added
+- `templates/research`: the MNIST showcase registers a claim of every kind
+  the Live Paper lists: values, a key sentence (numbers filled from data),
+  McNemar's test as a chi-square statistic, Table 1 (every cell a claim
+  located in a session-written CSV) and Figure 1. Needs scitex-writer 2.51.7.
+
+### Fixed
+- `templates/research`: Figure 1 is composed in figrecipe's mm-tiled mode
+  (figrecipe 0.47.9); the panel labels no longer cover tick labels, panel B
+  keeps its colour bar, and the recall legend covers no marker.
+
+## [0.7.10] – 2026-12-07
+
+### Added
 - `templates/research`: the MNIST showcase manuscript shows provenance
   marks (the "Provenance marks" box, the claims badge and coloured
   `\clewval` values), and its Live Paper bundle comes from
   `clew export-live-paper` with claim positions and citation verdicts;
   `make live-paper` opens it in the standalone viewer.
+
+## [0.7.9] – 2026-12-07
+
+### Added
 - `scitex-template clone <id> <dir> --into-existing` (Python:
   `align_template_from_cache`, returns `AlignResult`): add a template's
   missing files to an existing repository. Never overwrites, deletes, or
@@ -51,11 +75,15 @@ All notable changes to `scitex-template` are documented here. Format follows
   `list-templates` prints) differed from `templates/research/template.yaml`;
   both agree now and a test pins every template's version and description.
 
+## [0.7.8] – 2026-12-06
+
 ### Added
 - `run_starter_pipeline(..., record=False)` for a host with no claim store:
   the starter script runs with `--no-claims` and `SCITEX_CLEW_CAPTURE=0`, so a
   new project still gets its figure and summary while nothing is registered
   and no store is opened or created. Run it again with a store to record.
+
+## [0.7.7] – 2026-12-06
 
 ### Added
 - Starter pipeline for a minimal project whose sample claim has real lineage:
@@ -68,6 +96,27 @@ All notable changes to `scitex-template` are documented here. Format follows
   `run_starter_pipeline()` runs the script only. End-to-end test: run, then
   `clew verify --strict` passes and both claims are supported with an evidence
   graph reaching `data/sample.csv` (needs `SCITEX_TEMPLATE_TEST_DSN`).
+- Research template: every manuscript figure is registered as a figure claim
+  and claims are verified before the live-paper bundle is exported; the
+  bundle's `figz/` holds exactly the figure claims (#91, #93). The template
+  ships its mirror config at `.scitex/git/publish.yaml` (scitex-git).
+
+## [0.7.6] – 2026-11-28
+
+### Changed
+- Research template: the manuscript text is committed in the writer workspace
+  `.scitex/writer/` (alias link `manuscript/`), so the SciTeX Hub's Writer opens
+  a new research project and `make paper-init` only installs the writer engine
+  around the text (scitex-writer >= 2.46.0), never overwriting edits. Figure 1
+  and the bibliography are committed relative links. `customize_template`
+  titles a manuscript in `.scitex/writer/00_shared/` (#84, #88).
+### Changed
+- Subprocess coverage is now configured declaratively in pyproject.toml via
+  coverage.py's `patch = ["subprocess"]`; `tests/conftest.py` no longer
+  installs a `.pth` hook into site-packages or overwrites `COVERAGE_PROCESS_START` /
+  `COVERAGE_FILE`.
+
+## [0.7.5] – 2026-11-26
 
 ### Fixed
 - A failed cache refresh no longer serves the stale cached template silently
@@ -80,17 +129,36 @@ All notable changes to `scitex-template` are documented here. Format follows
 ### Added
 - `offline=True` / `scitex-template clone --offline`: the explicit opt-in to use
   the existing cache without refreshing it; it warns with the cached commit.
+
+## [0.7.4] – 2026-11-20
+
+### Fixed
 - Export the documented `clone_template_from_cache`, `load_registry` and
   `find_template` functions from the package root. The installed standalone
   cache-clone path is now available through the Python imports shown in the
   quick start. Existing clone and registry checks exercise these public imports.
 - Correct the quick-start links to the Python, CLI and MCP reference pages.
 
-### Changed
-- Subprocess coverage is now configured declaratively in pyproject.toml via
-  coverage.py's `patch = ["subprocess"]`; `tests/conftest.py` no longer
-  installs a `.pth` hook into site-packages or overwrites `COVERAGE_PROCESS_START` /
-  `COVERAGE_FILE`.
+## [0.7.3] – 2026-11-20
+
+### Fixed
+- Use the canonical hosted, CI-gated release workflow instead of the legacy
+  Spartan-only wrapper, which required an unavailable `/data/gpfs` path on
+  fleet runners. Version 0.7.2 stopped before building or publishing; its tag
+  remains unchanged. The MNIST research showcase is unchanged.
+
+## [0.7.2] – 2026-11-20
+
+### Added
+- Research template 0.2.0: an MNIST showcase from literature and data to
+  statistics, figures, registered claims, manuscript and live paper. Includes
+  strict verification, minimal slices and a fault demo with hash-checked restore.
+
+### Fixed
+- Include the audited logging and dependency declarations already on develop,
+  preserving main's cloner and provenance behavior. Diagnostics use
+  scitex-logging, optional MCP imports report the correct installation remedy,
+  and the empty legacy extra is removed.
 
 ## [0.7.1] – 2026-09-02
 
