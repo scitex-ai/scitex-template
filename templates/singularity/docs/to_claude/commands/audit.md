@@ -81,7 +81,7 @@ Is everything clean and professional? For example:
   - [ ] Keep consistency in cli commands
   - [ ] Use fastapi and fastmcp when needed
   - [ ] For delegation please check branding changer logics
-  - [ ] Do not add ywatanabe@scitex.ai at the footer of project readme
+  - [ ] Do not add personal email addresses at the footer of project readme
     - [ ] This is new rule to show scitex is not for my project but for the community
   ## Delegation to Downstream Packages
   django (~/proj/scitex-cloud) -> scitex (~/proj/scitex-python) -> downstream packages like:

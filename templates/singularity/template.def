@@ -15,7 +15,7 @@ From: rockylinux/rockylinux:latest
     # %setup was successful to move the file into the container, but copying during %post was not.
 
 %labels
-    MAINTENER "Yusuke Watanabe (ywatanabe@alumni.u-tokyo.ac.jp)"
+    MAINTENER "Yusuke Watanabe"
     VERSION "v1.0.0"
     BUILT_DATE \"`date`\"
     DEFINITION_FILE_NAME \"`basename "$0"`\"

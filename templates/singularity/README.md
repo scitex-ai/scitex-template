@@ -56,7 +56,7 @@ htop, autossh, black, ffmpeg, flake8, git-crypt, htop, pigz, rg, sshpass, tree
 ```
 
 ## Contact
-ywatanabe@alumni.u-tokyo.ac.jp
+Open an issue in the project repository.
 
 
 

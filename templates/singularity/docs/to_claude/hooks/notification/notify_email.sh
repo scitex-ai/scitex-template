@@ -5,7 +5,6 @@
 # Description: Email notification when Claude needs attention (Notification hook)
 #
 # Uses SciTeX email (agent@scitex.ai) to send notifications
-# Target: ywata1989@gmail.com
 #
 # Notification types:
 #   - idle_prompt: Claude is waiting for input
@@ -19,7 +18,10 @@ SMTP_SERVER="${SCITEX_SMTP_SERVER:-mail1030.onamae.ne.jp}"
 SMTP_PORT="${SCITEX_SMTP_PORT:-465}"
 SENDER_EMAIL="${SCITEX_EMAIL_AGENT:-agent@scitex.ai}"
 SENDER_PASSWORD="${SCITEX_EMAIL_PASSWORD:-}"
-RECIPIENT_EMAIL="${CLAUDE_NOTIFY_EMAIL:-ywata1989@gmail.com}"
+RECIPIENT_EMAIL="${CLAUDE_NOTIFY_EMAIL:-}"
+
+# An unconfigured sender or recipient disables email notifications.
+[ -n "$RECIPIENT_EMAIL" ] && [ -n "$SENDER_PASSWORD" ] || exit 0
 
 # Read hook input JSON from stdin
 INPUT=$(cat)
@@ -33,9 +35,6 @@ print(d.get('notification_type', '') or '')
 
 # If no notification type, nothing to do
 [ -n "$NOTIFICATION_TYPE" ] || exit 0
-
-# Skip if email not configured
-[ -n "$SENDER_PASSWORD" ] || exit 0
 
 # Function to send email via Python
 send_email() {
