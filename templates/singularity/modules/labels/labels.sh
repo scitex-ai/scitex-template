@@ -1,6 +1,6 @@
 #!/bin/bash
 # Script created on: 2024-06-17 17:12:24
-# Script path: /home/ywatanabe/proj/singularity_template/modules/labels/labels.sh
+# Script path: ~/proj/singularity_template/modules/labels/labels.sh
 
 MAINTENER "Yusuke Watanabe (ywatanabe@alumni.u-tokyo.ac.jp)"
 VERSION "v1.0.0"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # Timestamp: "2025-08-27 01:43:35 (ywatanabe)"
-# File: /home/ywatanabe/proj/pip-project-template/src/mcp_servers/McpServer01.py
+# File: ~/proj/pip-project-template/src/mcp_servers/McpServer01.py
 # ----------------------------------------
 from __future__ import annotations
 import os

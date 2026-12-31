@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # Timestamp: "2025-02-15 01:06:56 (ywatanabe)"
-# File: /home/ywatanabe/proj/example-scitex-project/scripts/mnist/download.py
+# File: ~/proj/example-scitex-project/scripts/mnist/download.py
 
 __file__ = "./scripts/mnist/download.py"
 

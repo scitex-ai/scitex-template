@@ -1,7 +1,7 @@
 <!-- ---
 !-- Timestamp: 2025-06-04 05:02:02
 !-- Author: ywatanabe
-!-- File: /ssh:ywatanabe@sp:/home/ywatanabe/proj/.claude-worktree/gPAC/docs/slurm/README.md
+!-- File: /ssh:ywatanabe@sp:~/proj/.claude-worktree/gPAC/docs/slurm/README.md
 !-- --- -->
 
 # SLURM Utilities

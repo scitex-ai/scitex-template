@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # Timestamp: "2025-10-29 (ywatanabe)"
-# File: /home/ywatanabe/proj/scitex-code/src/scitex/template/_copy.py
+# File: ~/proj/scitex-code/src/scitex/template/_copy.py
 # ----------------------------------------
 from __future__ import annotations
 

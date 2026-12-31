@@ -128,7 +128,7 @@ main() {
 #!/bin/bash
 # -*- coding: utf-8 -*-
 # Timestamp: "2025-04-23 12:53:36 (ywatanabe)"
-# File: /ssh:sp:/home/ywatanabe/proj/neurovista/scripts/eda/plot_seizure_aligned_signals.sh
+# File: /ssh:sp:~/proj/neurovista/scripts/eda/plot_seizure_aligned_signals.sh
 
 #SBATCH --job-name=plot_seizures
 #SBATCH --time=12:00:00

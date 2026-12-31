@@ -1,5 +1,5 @@
 # Timestamp: "2025-08-28 06:49:20 (ywatanabe)"
-# File: /home/ywatanabe/proj/semantic-search-engine/mgmt/USER_PHILOSOPHY/06_MULTIPLE_SPECIAL_AGENTS.org
+# File: ~/proj/semantic-search-engine/mgmt/USER_PHILOSOPHY/06_MULTIPLE_SPECIAL_AGENTS.org
 
 #+TITLE: Agent Roles and Responsibilities
 #+AUTHOR: ywatanabe

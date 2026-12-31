@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Script created on: 2024-06-23 20:12:17
-# Script path: /home/ywatanabe/proj/singularity_template/modules/post/system/LOCALE-apt.sh
+# Script path: ~/proj/singularity_template/modules/post/system/LOCALE-apt.sh
 
 export LC_ALL=en_US.UTF-8
 echo export LC_ALL=$LC_ALL >> $SINGULARITY_ENVIRONMENT

@@ -1,5 +1,5 @@
 # Timestamp: "2025-08-27 09:18:53 (ywatanabe)"
-# File: /home/ywatanabe/proj/pip-project-template/mgmt/ARCHITECTURE.org
+# File: ~/proj/pip-project-template/mgmt/ARCHITECTURE.org
 
 * Agreed Architecture
 

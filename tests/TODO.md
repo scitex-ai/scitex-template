@@ -1,7 +1,7 @@
 <!-- ---
 !-- Timestamp: 2025-10-29 09:24:42
 !-- Author: ywatanabe
-!-- File: /home/ywatanabe/proj/scitex-code/tests/scitex/template/TODO.md
+!-- File: ~/proj/scitex-code/tests/scitex/template/TODO.md
 !-- --- -->
 
 # COMPLETED
