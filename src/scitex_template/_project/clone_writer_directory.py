@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Timestamp: "2025-10-30 08:47:48 (ywatanabe)"
-# File: /home/ywatanabe/proj/scitex-code/src/scitex/template/clone_writer_directory.py
+# File: ~/proj/scitex-code/src/scitex/template/clone_writer_directory.py
 # ----------------------------------------
 from __future__ import annotations
 

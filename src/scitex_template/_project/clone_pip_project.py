@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Timestamp: "2025-10-29 05:56:36 (ywatanabe)"
-# File: /home/ywatanabe/proj/scitex-code/src/scitex/template/clone_pip_project.py
+# File: ~/proj/scitex-code/src/scitex/template/clone_pip_project.py
 # ----------------------------------------
 from __future__ import annotations
 

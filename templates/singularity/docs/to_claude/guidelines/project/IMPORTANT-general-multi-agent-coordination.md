@@ -1,7 +1,7 @@
 <!-- ---
 !-- Timestamp: 2025-05-26 10:25:00
 !-- Author: ywatanabe
-!-- File: /home/ywatanabe/proj/gPAC/docs/to_claude/guidelines/project/general-multi-agent-coordination.md
+!-- File: ~/proj/gPAC/docs/to_claude/guidelines/project/general-multi-agent-coordination.md
 !-- --- -->
 
 # General Multi-Agent Coordination Guidelines

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # Timestamp: "2025-02-15 01:56:49 (ywatanabe)"
-# File: /home/ywatanabe/proj/example-scitex-project/scripts/mnist/plot_digits.py
+# File: ~/proj/example-scitex-project/scripts/mnist/plot_digits.py
 
 __file__ = "./scripts/mnist/plot_digits.py"
 

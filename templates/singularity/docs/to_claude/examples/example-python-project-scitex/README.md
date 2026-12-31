@@ -1,7 +1,7 @@
 <!-- ---
 !-- Timestamp: 2025-02-15 02:05:17
 !-- Author: ywatanabe
-!-- File: /home/ywatanabe/proj/example-scitex-project/README.md
+!-- File: ~/proj/example-scitex-project/README.md
 !-- --- -->
 
 # example-scitex-project

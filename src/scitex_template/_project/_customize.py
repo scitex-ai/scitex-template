@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Timestamp: "2026-02-17 (ywatanabe)"
-# File: /home/ywatanabe/proj/scitex-python/src/scitex/template/_project/_customize.py
+# File: ~/proj/scitex-python/src/scitex/template/_project/_customize.py
 """Customize cloned templates with project-specific metadata.
 
 After a template is cloned, these functions replace placeholder values

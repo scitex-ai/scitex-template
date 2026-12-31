@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Script created on: 2024-06-23 19:45:21
-# Script path: /home/ywatanabe/proj/singularity_template/modules/post/python/apt-python3.sh
+# Script path: ~/proj/singularity_template/modules/post/python/apt-python3.sh
 
 PYTHON_VERSION=3.11
 

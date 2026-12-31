@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # Timestamp: "2025-08-27 10:37:16 (ywatanabe)"
-# File: /home/ywatanabe/proj/pip-project-template/tests/pip_project_template/cli/test__CentralArgumentParser.py
+# File: ~/proj/pip-project-template/tests/pip_project_template/cli/test__CentralArgumentParser.py
 # ----------------------------------------
 from __future__ import annotations
 import os

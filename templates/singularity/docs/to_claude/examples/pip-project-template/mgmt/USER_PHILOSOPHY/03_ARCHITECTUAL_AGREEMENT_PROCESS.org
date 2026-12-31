@@ -1,5 +1,5 @@
 # Timestamp: "2025-08-27 13:06:09 (ywatanabe)"
-# File: /home/ywatanabe/proj/semantic-search-engine/mgmt/03_ARCHITECTUAL_AGREEMENT_PROCESS.org
+# File: ~/proj/semantic-search-engine/mgmt/03_ARCHITECTUAL_AGREEMENT_PROCESS.org
 
 * AI-Agent Architectural Agreement Process
 

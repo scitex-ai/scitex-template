@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # Timestamp: "2025-08-27 00:57:54 (ywatanabe)"
-# File: /home/ywatanabe/proj/pip-project-template/src/utils/_add.py
+# File: ~/proj/pip-project-template/src/utils/_add.py
 # ----------------------------------------
 from __future__ import annotations
 import os

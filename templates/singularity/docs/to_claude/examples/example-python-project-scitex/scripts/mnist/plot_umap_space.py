@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # Timestamp: "2025-02-15 01:06:57 (ywatanabe)"
-# File: /home/ywatanabe/proj/example-scitex-project/scripts/mnist/plot_umap_space.py
+# File: ~/proj/example-scitex-project/scripts/mnist/plot_umap_space.py
 
 __file__ = "./scripts/mnist/plot_umap_space.py"
 

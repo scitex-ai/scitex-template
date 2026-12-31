@@ -1,5 +1,5 @@
 # Timestamp: "2025-08-27 09:40:08 (ywatanabe)"
-# File: /home/ywatanabe/proj/pip-project-template/mgmt/99_BULLETIN_BOARD.org
+# File: ~/proj/pip-project-template/mgmt/99_BULLETIN_BOARD.org
 
 # NOTE THAT THIS IS AN EXAMPLE BOILERPLATE FILE CREATED IN PIP PROJECT TEMPLATE PROJECT.
 # PLEASE REMOVE OR UPDATE TO FIT YOUR PROJECT.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # Timestamp: "2025-08-27 01:54:08 (ywatanabe)"
-# File: /home/ywatanabe/proj/pip-project-template/src/types/_DataContainer.py
+# File: ~/proj/pip-project-template/src/types/_DataContainer.py
 # ----------------------------------------
 from __future__ import annotations
 import os

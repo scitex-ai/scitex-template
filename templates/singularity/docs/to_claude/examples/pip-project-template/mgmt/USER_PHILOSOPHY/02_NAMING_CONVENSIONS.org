@@ -1,5 +1,5 @@
 # Timestamp: "2025-08-27 13:04:31 (ywatanabe)"
-# File: /home/ywatanabe/proj/semantic-search-engine/mgmt/02_NAMING_CONVENSIONS.org
+# File: ~/proj/semantic-search-engine/mgmt/02_NAMING_CONVENSIONS.org
 
 * Naming Conventions
 

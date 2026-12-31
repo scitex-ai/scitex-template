@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# File: /home/ywatanabe/proj/scitex-code/src/scitex/template/clone_research_minimal.py
+# File: ~/proj/scitex-code/src/scitex/template/clone_research_minimal.py
 # ----------------------------------------
 from __future__ import annotations
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # Timestamp: "2025-02-15 01:20:16 (ywatanabe)"
-# File: /home/ywatanabe/proj/example-scitex-project/scripts/mnist/clf_svm.py
+# File: ~/proj/example-scitex-project/scripts/mnist/clf_svm.py
 
 __file__ = "./scripts/mnist/clf_svm.py"
 

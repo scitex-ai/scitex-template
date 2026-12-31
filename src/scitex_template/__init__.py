@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# File: /home/ywatanabe/proj/scitex_repo/src/scitex/template/__init__.py
+# File: ~/proj/scitex_repo/src/scitex/template/__init__.py
 
 """
 Template management for SciTeX projects.

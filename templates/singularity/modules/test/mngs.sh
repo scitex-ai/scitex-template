@@ -1,6 +1,6 @@
 #!/bin/bash
 # Script created on: 2024-06-15 20:13:08
-# Script path: /home/ywatanabe/proj/singularity_template/modules/test/mngs.sh
+# Script path: ~/proj/singularity_template/modules/test/mngs.sh
 
 # Argument Parser
 while [[ "$#" -gt 0 ]]; do

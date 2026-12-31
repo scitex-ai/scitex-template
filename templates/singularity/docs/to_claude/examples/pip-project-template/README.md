@@ -1,7 +1,7 @@
 <!-- ---
 !-- Timestamp: 2025-08-27 11:56:06
 !-- Author: ywatanabe
-!-- File: /home/ywatanabe/proj/pip-project-template/README.md
+!-- File: ~/proj/pip-project-template/README.md
 !-- --- -->
 
 # Pip Project Template

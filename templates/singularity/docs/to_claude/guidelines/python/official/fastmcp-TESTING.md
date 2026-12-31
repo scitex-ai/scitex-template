@@ -1,7 +1,7 @@
 <!-- ---
 !-- Timestamp: 2025-08-27 09:18:35
 !-- Author: ywatanabe
-!-- File: /home/ywatanabe/proj/minimal-pip-project/docs/to_claude/FastMCP_official_testing.md
+!-- File: ~/proj/minimal-pip-project/docs/to_claude/FastMCP_official_testing.md
 !-- --- -->
 
 The FastMCP Client is a deterministic testing tool that gives you complete programmatic control over MCP server interactions. You call specific tools with exact arguments, verify responses, and test edge cases - making it ideal for unit testing your MCP servers.

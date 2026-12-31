@@ -1,7 +1,7 @@
 <!-- ---
 !-- Timestamp: 2026-01-19 04:54:16
 !-- Author: ywatanabe
-!-- File: /home/ywatanabe/proj/scitex-writer/README.md
+!-- File: ~/proj/scitex-writer/README.md
 !-- --- -->
 
 <p align="center">

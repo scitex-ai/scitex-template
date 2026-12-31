@@ -1,7 +1,7 @@
 <!-- ---
 !-- Timestamp: 2025-08-24 20:11:31
 !-- Author: ywatanabe
-!-- File: /home/ywatanabe/proj/emacs_monitor_mcp_server/docs/from_user/fast_mcp_readme.md
+!-- File: ~/proj/emacs_monitor_mcp_server/docs/from_user/fast_mcp_readme.md
 !-- --- -->
 
 <div align="center">
