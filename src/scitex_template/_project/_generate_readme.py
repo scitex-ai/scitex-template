@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Timestamp: "2026-02-17 (ywatanabe)"
-# File: /home/ywatanabe/proj/scitex-python/src/scitex/template/_project/_generate_readme.py
+# File: ~/proj/scitex-python/src/scitex/template/_project/_generate_readme.py
 """Generate README.md files for new projects.
 
 All functions accept a plain metadata dict — no Django dependencies.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # Timestamp: "2025-08-27 01:09:59 (ywatanabe)"
-# File: /home/ywatanabe/proj/pip-project-template/src/cli/calculate.py
+# File: ~/proj/pip-project-template/src/cli/calculate.py
 # ----------------------------------------
 from __future__ import annotations
 import os

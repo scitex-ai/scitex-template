@@ -1,5 +1,5 @@
 # Timestamp: "2025-08-27 18:24:16 (ywatanabe)"
-# File: /home/ywatanabe/proj/semantic-search-engine/mgmt/USER_PHILOSOPHY/99_BULLETIN_BOARD_EXAMPLE.org
+# File: ~/proj/semantic-search-engine/mgmt/USER_PHILOSOPHY/99_BULLETIN_BOARD_EXAMPLE.org
 
 #+TITLE: Bulletin Board Communication
 #+AUTHOR: ywatanabe

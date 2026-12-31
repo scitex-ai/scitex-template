@@ -51,6 +51,8 @@ print(get_code_template("session"))
 
 ## Demo
 
+Use `scitex-template check-case-tree PATH` to validate an internal project folder, or add `--distribution` to check the layout prepared for distribution.
+
 ```bash
 # Clone any of the 6 vendored templates into a fresh dir
 scitex-template clone scitex-pkg my-new-pkg     # minimal scitex-* package

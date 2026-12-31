@@ -1,7 +1,7 @@
 <!-- ---
 !-- Timestamp: 2026-02-03 08:47:55
 !-- Author: ywatanabe
-!-- File: /home/ywatanabe/proj/.claude/commands/read-the-docs.md
+!-- File: ~/proj/.claude/commands/read-the-docs.md
 !-- --- -->
 
 # Check Read the Docs Builds Status and fix if needed

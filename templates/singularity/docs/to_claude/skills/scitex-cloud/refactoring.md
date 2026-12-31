@@ -1,7 +1,7 @@
 <!-- ---
 !-- Timestamp: 2025-12-04 06:02:06
 !-- Author: ywatanabe
-!-- File: /home/ywatanabe/proj/scitex-cloud/.claude/skills/scitex-cloud/refactoring.md
+!-- File: ~/proj/scitex-cloud/.claude/skills/scitex-cloud/refactoring.md
 !-- --- -->
 
 # Refactoring Guidelines

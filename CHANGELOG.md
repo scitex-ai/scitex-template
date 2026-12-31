@@ -6,6 +6,11 @@ All notable changes to `scitex-template` are documented here. Format follows
 
 ## [Unreleased]
 
+## [0.8.0] – 2026-12-31
+
+### Added
+- `scitex-template check-case-tree` validates internal and distribution folder layouts.
+
 ## [0.7.13] – 2026-12-17
 
 ### Fixed

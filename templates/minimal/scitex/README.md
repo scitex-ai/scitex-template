@@ -119,7 +119,6 @@ scitex project migrate  # Auto-migrate to new structure
 
 ## For More Information
 
-- Project structure docs: `/home/ywatanabe/proj/scitex-cloud/GITIGNORED/project_structure.md`
 - SciTeX documentation: https://scitex.readthedocs.io
 - SciTeX website: https://scitex.ai
 

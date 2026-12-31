@@ -151,7 +151,9 @@ esac
 For email notifications, set these in your shell:
 ```bash
 export SCITEX_EMAIL_AGENT="agent@scitex.ai"
-export SCITEX_EMAIL_PASSWORD="your-password"
+read -rs -p 'Mail password: ' SCITEX_EMAIL_PASSWORD
+printf '\n'
+export SCITEX_EMAIL_PASSWORD
 export CLAUDE_NOTIFY_EMAIL="your@email.com"  # Optional, defaults to ywata1989@gmail.com
 ```
 

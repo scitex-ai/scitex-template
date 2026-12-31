@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # Timestamp: "2025-08-27 01:15:00 (ywatanabe)"
-# File: /home/ywatanabe/proj/pip-project-template/src/cli/serve02.py
+# File: ~/proj/pip-project-template/src/cli/serve02.py
 # ----------------------------------------
 from __future__ import annotations
 import os

@@ -294,6 +294,37 @@ def _align_cmd(template_id, target, branch, force_refresh, offline, dry_run) -> 
     )
 
 
+@main.command("check-case-tree")
+@click.argument("folders", nargs=-1, required=True, type=click.Path(path_type=Path))
+@click.option(
+    "--distribution",
+    is_flag=True,
+    help="Check the distribution folder layout.",
+)
+@click.pass_context
+def check_case_tree_cmd(
+    ctx: click.Context, folders: tuple[Path, ...], distribution: bool
+) -> None:
+    """Check project folder layouts and report findings."""
+    from .._project._case_tree import check_case_tree
+
+    failed = False
+    for root in folders:
+        try:
+            findings = list(check_case_tree(root, distribution))
+        except OSError as exc:
+            findings = [f"Could not complete the check ({exc})"]
+        label = root.name or str(root)
+        if findings:
+            failed = True
+            click.echo(f"{label}: {len(findings)} finding(s)", err=True)
+            for finding in findings:
+                click.echo(f"  - {finding}", err=True)
+        else:
+            click.echo(f"{label}: OK")
+    ctx.exit(int(failed))
+
+
 @main.command("refresh-cache")
 @click.option("--branch", default="main", show_default=True)
 @click.option("--dry-run", is_flag=True, help="Print refresh plan without writing.")

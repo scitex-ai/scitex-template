@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # Timestamp: "2025-08-27 00:12:07 (ywatanabe)"
-# File: /home/ywatanabe/proj/emacs_mcp_server/automation/test_status.py
+# File: ~/proj/emacs_mcp_server/automation/test_status.py
 # ----------------------------------------
 from __future__ import annotations
 import os

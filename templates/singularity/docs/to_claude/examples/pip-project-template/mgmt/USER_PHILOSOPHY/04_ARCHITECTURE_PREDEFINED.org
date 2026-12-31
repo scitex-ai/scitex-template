@@ -1,5 +1,5 @@
 # Timestamp: "2025-08-27 13:27:09 (ywatanabe)"
-# File: /home/ywatanabe/proj/semantic-search-engine/mgmt/USER_PHILOSOPHY/04_ARCHITECTURE_PREDEFINED.org
+# File: ~/proj/semantic-search-engine/mgmt/USER_PHILOSOPHY/04_ARCHITECTURE_PREDEFINED.org
 
 * Agreed Architecture
 
