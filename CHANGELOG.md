@@ -11,6 +11,9 @@ All notable changes to `scitex-template` are documented here. Format follows
 ### Added
 - `scitex-template check-case-tree` validates internal and distribution folder layouts.
 
+### Fixed
+- The email notification template skips delivery without an explicit recipient, and template examples omit personal email addresses.
+
 ## [0.7.13] – 2026-12-17
 
 ### Fixed
